@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nursing Concepts Exam Portal</title>
+<style>
+body { font-family: 'Segoe UI', sans-serif; background-color: #f4f7f9; margin: 0; padding: 20px; }
+.container { max-width: 1000px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+h1 { text-align: center; color: #2c3e50; border-bottom: 4px solid #3498db; padding-bottom: 10px; }
+.nav-tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px; }
+.tab-btn { padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer; background: #e0e6ed; font-weight: bold; transition: 0.3s; }
+.tab-btn.active { background: #3498db; color: white; }
+.exam-section { display: none; }
+.exam-section.active { display: block; }
+.question-card { margin-bottom: 25px; padding: 20px; border-left: 5px solid #3498db; background: #fdfdfd; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.question-text { font-size: 1.1em; font-weight: 600; color: #34495e; margin-bottom: 15px; }
+.option { padding: 8px; margin: 6px 0; border: 2px solid #eaeff2; border-radius: 8px; cursor: pointer; }
+.option:hover { background: #f0f7ff; border-color: #3498db; }
+.correct { background-color: #d4edda !important; border-color: #28a745 !important; }
+.wrong { background-color: #f8d7da !important; border-color: #dc3545 !important; }
+.meter { text-align: center; font-weight: bold; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Nursing Concepts Exam Portal</h1>
+
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab('lecture1', this)">Lecture 1: Evidence-Based Practice</button>
+  <button class="tab-btn" onclick="switchTab('lecture2', this)">Lecture 2: Oxygenation & Ischemia</button>
+  <button class="tab-btn" onclick="switchTab('lecture3', this)">Lecture 3: Nursing Profession</button>
+  <button class="tab-btn" onclick="switchTab('lecture4', this)">Lecture 4: Elimination</button>
+  <button class="tab-btn" onclick="switchTab('lecture5', this)">Lecture 5: Sleep Disorders</button>
+  <button class="tab-btn" onclick="switchTab('lecture6', this)">Lecture 6: Palliative Care</button>
+  <button class="tab-btn" onclick="switchTab('lecture7', this)">Lecture 7: Stress</button>
+  <button class="tab-btn" onclick="switchTab('lecture8', this)">Lecture 8: Pain</button>
+  <button class="tab-btn" onclick="switchTab('lecture9', this)">Lecture 9: Inflammation</button>
+  <button class="tab-btn" onclick="switchTab('lecture10', this)">Lecture 10: Patient Safety & Functional Ability</button>
+</div>
+
+<div class="meter">
+  <span id="answered">Answered: 0</span> | 
+  <span id="correct">Correct: 0</span>
+</div>
+
+<div id="lecture1" class="exam-section active"></div>
+<div id="lecture2" class="exam-section"></div>
+<div id="lecture3" class="exam-section"></div>
+<div id="lecture4" class="exam-section"></div>
+<div id="lecture5" class="exam-section"></div>
+<div id="lecture6" class="exam-section"></div>
+<div id="lecture7" class="exam-section"></div>
+<div id="lecture8" class="exam-section"></div>
+<div id="lecture9" class="exam-section"></div>
+<div id="lecture10" class="exam-section"></div>
+</div>
+
+<script>
+const examData = {
+  lecture1: [
+  { q: "Who is credited with pioneering data visualization and statistical analysis to improve patient outcomes in the 19th century?", options: ["Clara Barton", "Florence Nightingale", "Rufaida Al-Aslamiyah", "Virginia Henderson"], correct: "Florence Nightingale" },
+
+  { q: "Evidence-Based Practice (EBP) is best described as:", options: ["Using only clinical experience to make decisions", "A systematic approach integrating research evidence, clinical expertise, and patient values", "Following tradition and protocol without question", "Relying solely on patient preferences"], correct: "A systematic approach integrating research evidence, clinical expertise, and patient values" },
+
+  { q: "Which of the following wars is associated with Florence Nightingale's early work on sanitation?", options: ["World War I", "American Civil War", "Crimean War", "Franco-Prussian War"], correct: "Crimean War" },
+
+  { q: "What does PICO stand for in EBP?", options: ["Patient, Intervention, Care, Outcome", "Population, Intervention, Comparison, Outcome", "Problem, Idea, Context, Observation", "Practice, Information, Criteria, Objective"], correct: "Population, Intervention, Comparison, Outcome" },
+
+  { q: "The first step of the EBP '5 As' process is:", options: ["Apply", "Appraise", "Ask", "Acquire"], correct: "Ask" },
+
+  { q: "Which step of the 5 As involves searching for meta-analyses and systematic reviews?", options: ["Ask", "Acquire", "Appraise", "Assess"], correct: "Acquire" },
+
+  { q: "Critical evaluation of evidence for validity and applicability is called:", options: ["Acquire", "Ask", "Appraise", "Apply"], correct: "Appraise" },
+
+  { q: "Integrating evidence with clinical expertise and patient preferences is the ___ step.", options: ["Apply", "Appraise", "Acquire", "Assess"], correct: "Apply" },
+
+  { q: "The fifth step of the EBP process involves:", options: ["Forming a clinical question", "Searching databases", "Evaluating outcomes after the change in practice", "Reading systematic reviews"], correct: "Evaluating outcomes after the change in practice" },
+
+  { q: "EBP acts as a critical link between:", options: ["Doctors and nurses", "Research and practical application", "Hospitals and communities", "Policy and funding"], correct: "Research and practical application" },
+
+  { q: "Which type of study is considered the highest level in the evidence pyramid?", options: ["Expert opinion", "Case report", "Randomized controlled trial", "Systematic review / meta-analysis"], correct: "Systematic review / meta-analysis" },
+
+  { q: "Pressure ulcers are also called:", options: ["Stasis ulcers", "Bed sores", "Venous ulcers", "Arterial ulcers"], correct: "Bed sores" },
+
+  { q: "Which EBP example involves carefully reviewing a patient's medication list during care transitions?", options: ["Infection control", "Preventing pressure ulcers", "Medication reconciliation", "Encouraging movement after surgery"], correct: "Medication reconciliation" },
+
+  { q: "Research shows gentle movement after surgery helps prevent:", options: ["Pressure ulcers", "Deep vein thrombosis", "Urinary tract infections", "Pneumonia"], correct: "Deep vein thrombosis" },
+
+  { q: "An EBP barrier related to heavy workloads is best addressed by:", options: ["Purchasing expensive databases", "Building time for staff to review research into routine care", "Hiring more managers", "Ignoring research findings"], correct: "Building time for staff to review research into routine care" },
+
+  { q: "Which strategy to overcome EBP barriers involves appointing EBP champions?", options: ["Improve Education and Knowledge", "Enhance Resources and Access", "Leverage Leadership and Culture", "Foster Collaboration"], correct: "Leverage Leadership and Culture" },
+
+  { q: "Journal clubs are recommended to:", options: ["Replace clinical education", "Foster collaboration and interdisciplinary teams", "Reduce nurse autonomy", "Manage hospital budgets"], correct: "Foster collaboration and interdisciplinary teams" },
+
+  { q: "EBP models are structured frameworks used to:", options: ["Write research grants", "Systematically integrate research evidence with clinical expertise and patient values", "Manage hospital finances", "Recruit nursing students"], correct: "Systematically integrate research evidence with clinical expertise and patient values" },
+
+  { q: "Which is NOT one of the three components of EBP?", options: ["Best available research evidence", "Clinical expertise", "Hospital budget", "Patient values and preferences"], correct: "Hospital budget" },
+
+  { q: "Florence Nightingale established the first nursing school in:", options: ["1820", "1860", "1900", "1854"], correct: "1860" },
+
+  { q: "The EBP approach improves outcomes in which fields?", options: ["Only acute care", "Only community nursing", "Healthcare, rehabilitation, and related fields", "Only surgical settings"], correct: "Healthcare, rehabilitation, and related fields" },
+
+  { q: "Which infection control practice is rooted in Florence Nightingale's sanitation insights?", options: ["Medication reconciliation", "Handwashing, sterilization, and protective equipment protocols", "Repositioning patients", "Encouraging ambulation"], correct: "Handwashing, sterilization, and protective equipment protocols" },
+
+  { q: "A survey to identify specific barriers within an organization is used to:", options: ["Increase nurse salary", "Identify and mitigate obstacles to EBP", "Plan hospital expansion", "Schedule shift rotations"], correct: "Identify and mitigate obstacles to EBP" },
+
+  { q: "Which level of evidence is considered lowest in the pyramid?", options: ["Systematic reviews", "RCTs", "Expert opinion / anecdotal evidence", "Cohort studies"], correct: "Expert opinion / anecdotal evidence" },
+
+  { q: "EBP ensures nurses use strategies that are:", options: ["Tradition-based and cultural", "Proven, research-based, and continuously refined", "Based on personal preference", "Derived only from textbooks"], correct: "Proven, research-based, and continuously refined" },
+
+  { q: "'Acquire' in the 5 As involves:", options: ["Evaluating the outcome", "Searching and gathering best available evidence", "Formulating a clinical question", "Implementing the practice change"], correct: "Searching and gathering best available evidence" },
+
+  { q: "Which of the following is a benefit of implementing EBP effectively?", options: ["Increased paperwork", "Improved patient outcomes", "Reduced collaboration", "Higher medication costs"], correct: "Improved patient outcomes" },
+
+  { q: "Patient values and preferences in EBP refer to:", options: ["Hospital policies", "Individual patient goals, concerns, and expectations", "Research statistics", "National health guidelines"], correct: "Individual patient goals, concerns, and expectations" },
+
+  { q: "Providing training and workshops to boost confidence in EBP is part of:", options: ["Leverage Leadership", "Improve Education and Knowledge", "Foster Collaboration", "Address Workload Constraints"], correct: "Improve Education and Knowledge" },
+
+  { q: "Which statement about EBP models is TRUE?", options: ["They are only for advanced practice nurses", "They help guide systematic integration of evidence into clinical practice", "They replace clinical guidelines", "They are used only in academic settings"], correct: "They help guide systematic integration of evidence into clinical practice" },
+
+  { q: "Which EBP strategy uses mobile apps for quick evidence gathering?", options: ["Foster Collaboration", "Address Time and Workload Constraints", "Enhance Resources and Access", "Leverage Leadership"], correct: "Enhance Resources and Access" },
+
+  { q: "The origins of EBP date back to the:", options: ["17th century", "18th century", "19th century", "20th century"], correct: "19th century" },
+
+  { q: "Medication errors include all EXCEPT:", options: ["Wrong dose", "Duplicating a medication", "Correct patient identification", "Overlooking drug interactions"], correct: "Correct patient identification" },
+
+  { q: "Which is TRUE about EBP in nursing?", options: ["It replaces clinical experience", "It ignores patient values", "It integrates evidence, expertise, and patient values", "It is only applied in research settings"], correct: "It integrates evidence, expertise, and patient values" },
+
+  { q: "Interdisciplinary teams in EBP typically include:", options: ["Only nurses", "Nurses, physicians, and other health professionals", "Only physicians", "Only hospital administrators"], correct: "Nurses, physicians, and other health professionals" },
+
+  { q: "Which description best defines clinical expertise in EBP?", options: ["The ability to follow hospital protocols", "Proficiency and judgment gained from clinical practice and experience", "Skills learned from textbooks only", "Administrative management skills"], correct: "Proficiency and judgment gained from clinical practice and experience" },
+
+  { q: "EBP ultimately aims to:", options: ["Reduce nurse autonomy", "Improve health outcomes for patients", "Increase hospital revenue", "Simplify nursing documentation"], correct: "Improve health outcomes for patients" },
+
+  { q: "Repositioning and pressure-reducing supports are used to prevent:", options: ["Deep vein thrombosis", "Pressure ulcers", "Medication errors", "Urinary tract infections"], correct: "Pressure ulcers" },
+
+  { q: "Which is a challenge of implementing EBP?", options: ["Too much available evidence", "Lack of time, resources, and knowledge", "Over-confidence in staff", "Excessive patient compliance"], correct: "Lack of time, resources, and knowledge" },
+
+  { q: "The 'Assess/Evaluate' step of EBP involves:", options: ["Formulating a PICO question", "Searching PubMed", "Evaluating outcomes of the practice change", "Appraising study quality"], correct: "Evaluating outcomes of the practice change" },
+
+  { q: "Sanitation reforms by Florence Nightingale dramatically reduced mortality among:", options: ["Surgical patients in London", "Soldiers in Crimean War hospitals", "Children in Victorian orphanages", "Sailors in the British Navy"], correct: "Soldiers in Crimean War hospitals" },
+
+  { q: "The key purpose of EBP is to:", options: ["Satisfy regulatory bodies", "Link research with practical clinical application", "Replace physician decision-making", "Minimize nursing education"], correct: "Link research with practical clinical application" },
+
+  { q: "Which type of evidence is typically searched in the 'Acquire' step?", options: ["Personal experiences", "Meta-analyses and systematic reviews", "Patient testimonials", "Hospital policies only"], correct: "Meta-analyses and systematic reviews" },
+
+  { q: "Which practice is an EBP example for post-surgical patients?", options: ["Complete bed rest for 2 weeks", "Encouraging gentle movement to promote healing", "Limiting all oral intake", "Restricting family visits"], correct: "Encouraging gentle movement to promote healing" },
+
+  { q: "An EBP champion in an organization helps to:", options: ["Block new research", "Drive change and align goals with EBP", "Increase nursing workload", "Reduce staff education"], correct: "Drive change and align goals with EBP" },
+
+  { q: "Which statement about EBP implementation is CORRECT?", options: ["It should replace all nursing traditions", "It requires a strategic, holistic approach to patient care", "It is only relevant for specialist nurses", "It does not involve evaluating outcomes"], correct: "It requires a strategic, holistic approach to patient care" },
+
+  { q: "Academic-clinical partnerships are a strategy to:", options: ["Reduce hospital staffing", "Foster collaboration and facilitate EBP", "Eliminate clinical trials", "Replace nurse educators"], correct: "Foster collaboration and facilitate EBP" },
+
+  { q: "Which word best describes EBP?", options: ["Traditional", "Systematic", "Intuitive", "Hierarchical"], correct: "Systematic" },
+
+  { q: "Which of the following is NOT a step in the 5 As of EBP?", options: ["Ask", "Acquire", "Administer", "Appraise"], correct: "Administer" },
+
+  { q: "EBP integrates which THREE components?", options: ["Research evidence, clinical expertise, and cost-efficiency", "Research evidence, clinical expertise, and patient values", "Clinical protocols, hospital policy, and patient demographics", "Nursing theory, medical history, and budgets"], correct: "Research evidence, clinical expertise, and patient values" }
+],
+  lecture2: [
+  { q: "The respiratory system's conducting zone includes all EXCEPT:", options: ["Trachea", "Alveoli", "Larynx", "Nasal cavity"], correct: "Alveoli" },
+
+  { q: "Gas exchange in the lungs occurs primarily within the:", options: ["Trachea", "Bronchi", "Alveoli", "Pharynx"], correct: "Alveoli" },
+
+  { q: "Oxygenation is the transfer of oxygen to:", options: ["Plasma", "Red blood cells", "White blood cells", "Platelets"], correct: "Red blood cells" },
+
+  { q: "Ventilation consists of two main phases:", options: ["Diffusion and perfusion", "Inhalation and exhalation", "External and internal respiration", "Inspiration and absorption"], correct: "Inhalation and exhalation" },
+
+  { q: "External respiration and cellular (internal) respiration are the two main types of:", options: ["Ventilation", "Oxygenation", "Respiration", "Perfusion"], correct: "Respiration" },
+
+  { q: "Inspiration is described as:", options: ["A passive process", "An active process requiring muscles", "Independent of the diaphragm", "Driven by relaxation of intercostal muscles"], correct: "An active process requiring muscles" },
+
+  { q: "Which muscles are primarily used during inspiration?", options: ["Abdominal muscles", "Diaphragm, intercostals, trapezius, and neck muscles", "Pelvic floor muscles", "Gluteal muscles"], correct: "Diaphragm, intercostals, trapezius, and neck muscles" },
+
+  { q: "Exhalation is described as:", options: ["An active process", "A passive process", "Requiring diaphragm contraction", "Independent of lung elasticity"], correct: "A passive process" },
+
+  { q: "Which agents can help with exhalation by opening small airways?", options: ["Diuretics and anticoagulants", "Beta-agonists and anticholinergics", "Antihistamines and steroids", "Analgesics and antacids"], correct: "Beta-agonists and anticholinergics" },
+
+  { q: "Which physiological factor can affect oxygenation?", options: ["Patient's favorite food", "Cardiac and respiratory disorders", "Room color", "Patient's occupation only"], correct: "Cardiac and respiratory disorders" },
+
+  { q: "Anemia affects oxygenation by:", options: ["Increasing respiratory rate only", "Reducing oxygen-carrying capacity of the blood", "Blocking the airway", "Increasing carbon dioxide levels"], correct: "Reducing oxygen-carrying capacity of the blood" },
+
+  { q: "Which environmental factor affects oxygenation?", options: ["Hospital architecture", "Smokers and secondhand smoke", "Bed type", "Meal timing"], correct: "Smokers and secondhand smoke" },
+
+  { q: "The respiratory zone of the lungs includes:", options: ["Trachea and bronchi", "Respiratory bronchioles, alveolar ducts, and alveoli", "Pharynx and larynx", "Nasal cavity and oral cavity"], correct: "Respiratory bronchioles, alveolar ducts, and alveoli" },
+
+  { q: "Ischemia is defined as:", options: ["Excess blood flow to a tissue", "Insufficient blood flow delivering oxygen to a tissue", "An inflammatory response", "Over-oxygenation of tissues"], correct: "Insufficient blood flow delivering oxygen to a tissue" },
+
+  { q: "Which type of ischemia affects the heart muscle?", options: ["Mesenteric ischemia", "Peripheral ischemia", "Myocardial ischemia", "Transient ischemic attack"], correct: "Myocardial ischemia" },
+
+  { q: "Ischemic stroke affects the:", options: ["Digestive system", "Arm or leg", "Brain", "Heart"], correct: "Brain" },
+
+  { q: "Angina (chest pain) is a symptom of:", options: ["Peripheral ischemia", "Myocardial ischemia", "Mesenteric ischemia", "Renal ischemia"], correct: "Myocardial ischemia" },
+
+  { q: "Which symptom is associated with peripheral ischemia?", options: ["Chest pain", "Difficulty speaking", "Pale or cold limb", "Severe abdominal pain"], correct: "Pale or cold limb" },
+
+  { q: "High cholesterol is a risk factor for:", options: ["Ventilation disorders only", "Ischemia", "Pneumonia", "Asthma"], correct: "Ischemia" },
+
+  { q: "Which of the following is a cause of ischemia?", options: ["Hyperventilation", "Atherosclerosis", "Pneumothorax", "Bronchospasm"], correct: "Atherosclerosis" },
+
+  { q: "A complication of ischemia is:", options: ["Hypertension", "Heart attack", "Asthma", "Pneumonia"], correct: "Heart attack" },
+
+  { q: "Which diagnostic test measures electrical activity of the heart?", options: ["Doppler ultrasound", "MRI", "Electrocardiogram (EKG)", "CT scan"], correct: "Electrocardiogram (EKG)" },
+
+  { q: "Arterial blood gas (ABG) test is used as:", options: ["An imaging test", "A blood test for ischemia investigation", "A stress test", "A urine test"], correct: "A blood test for ischemia investigation" },
+
+  { q: "Ischemia treatment aims to:", options: ["Reduce blood flow", "Increase blood flow to areas lacking oxygen", "Remove the affected organ", "Suppress the immune system"], correct: "Increase blood flow to areas lacking oxygen" },
+
+  { q: "Thrombolytics are medications used to:", options: ["Lower cholesterol", "Break up blood clots", "Control blood pressure", "Fight bacterial infections"], correct: "Break up blood clots" },
+
+  { q: "Anticoagulants are also called:", options: ["Clot-busting drugs", "Blood thinners", "Cholesterol-lowering drugs", "Antibiotics"], correct: "Blood thinners" },
+
+  { q: "Angioplasty and stenting is a type of:", options: ["Medical treatment", "Open or minimally invasive surgery for ischemia", "Lifestyle change", "Diagnostic test"], correct: "Open or minimally invasive surgery for ischemia" },
+
+  { q: "A coronary artery bypass graft (CABG) treats:", options: ["Peripheral ischemia", "Mesenteric ischemia", "Myocardial ischemia", "Cerebral ischemia"], correct: "Myocardial ischemia" },
+
+  { q: "Lifestyle changes for ischemia prevention include:", options: ["Avoiding physical activity", "Physical activity for at least 30 minutes five times a week", "Eating only processed foods", "Increasing tobacco use"], correct: "Physical activity for at least 30 minutes five times a week" },
+
+  { q: "Which condition is a risk factor for ischemia?", options: ["Good physical fitness", "Diabetes", "Normal cholesterol", "Non-smoking"], correct: "Diabetes" },
+
+  { q: "Paresthesia refers to:", options: ["Chest pain", "Tingling or numbness in a limb", "Severe abdominal pain", "Difficulty speaking"], correct: "Tingling or numbness in a limb" },
+
+  { q: "Transient Ischemic Attack (TIA) affects the:", options: ["Heart", "Digestive system", "Brain (temporary)", "Kidneys"], correct: "Brain (temporary)" },
+
+  { q: "Gangrene is a complication of:", options: ["Myocardial ischemia", "Critical limb ischemia", "Mesenteric ischemia", "Ischemic stroke"], correct: "Critical limb ischemia" },
+
+  { q: "Which diagnostic test uses sound waves to image blood vessels?", options: ["CT scan", "Doppler ultrasound", "EKG", "Arterial blood gas test"], correct: "Doppler ultrasound" },
+
+  { q: "The diaphragm is responsible for:", options: ["Gas exchange", "Driving inspiration as the primary breathing muscle", "Filtering blood", "Producing mucus"], correct: "Driving inspiration as the primary breathing muscle" },
+
+  { q: "Which factor related to age affects oxygenation?", options: ["Increased cilia activity", "Decreased lung expansion and cilia activity", "Better cardiac output", "Stronger diaphragm contraction"], correct: "Decreased lung expansion and cilia activity" },
+
+  { q: "Which is NOT a medicine for ischemia?", options: ["Antihypertensives", "Anticoagulants", "Bronchodilators", "Antiplatelets"], correct: "Bronchodilators" },
+
+  { q: "Mesenteric ischemia affects the:", options: ["Heart muscle", "Digestive system", "Brain", "Arm or leg"], correct: "Digestive system" },
+
+  { q: "Eating more fruits, vegetables, and whole grains helps:", options: ["Worsen ischemia", "Prevent ischemia", "Increase cholesterol", "Reduce physical activity"], correct: "Prevent ischemia" },
+
+  { q: "Blood clotting disorders are a risk factor for:", options: ["Oxygenation problems only", "Ischemia", "Pneumonia", "Hyperventilation"], correct: "Ischemia" },
+
+  { q: "Vasculitis is a cause of ischemia related to:", options: ["Blockage of arteries by plaque", "Inflammation of blood vessels", "Blood clots", "Low blood pressure"], correct: "Inflammation of blood vessels" },
+
+  { q: "An echocardiogram is used to:", options: ["Measure blood oxygen levels", "Image the heart's structure and function", "Assess nerve function", "Test kidney function"], correct: "Image the heart's structure and function" },
+
+  { q: "Lightheadedness is a symptom of ischemia affecting the:", options: ["Digestive tract", "Arm or leg", "Brain (reduced blood flow)", "Heart"], correct: "Brain (reduced blood flow)" },
+
+  { q: "Which of the following correctly describes the respiratory zone?", options: ["Conducting area that moves air to the lungs", "Deepest functional region responsible for gas exchange", "Upper airway including the nasal cavity", "Region where air is warmed and humidified"], correct: "Deepest functional region responsible for gas exchange" },
+
+  { q: "A finger or heel prick is used to collect:", options: ["Arterial blood", "Small blood samples from surface capillaries", "Venous blood via large needle", "Bone marrow samples"], correct: "Small blood samples from surface capillaries" },
+
+  { q: "Chronic kidney disease (CKD) is a risk factor for:", options: ["Asthma", "Ischemia", "Pneumothorax", "Sleep apnea exclusively"], correct: "Ischemia" },
+
+  { q: "Which surgery for ischemia removes a clot from a blood vessel?", options: ["Laparotomy", "Atherectomy", "Thrombectomy", "CABG"], correct: "Thrombectomy" },
+
+  { q: "Preventing dehydration by drinking enough fluids is a strategy for:", options: ["Treating acute ischemia", "Preventing ischemia", "Diagnosing ischemia", "Monitoring ischemia complications"], correct: "Preventing ischemia" },
+
+  { q: "The respiratory system's conducting zone does NOT include the:", options: ["Trachea", "Larynx", "Alveoli", "Bronchus"], correct: "Alveoli" },
+
+  { q: "Use of tobacco products is linked to:", options: ["Improved oxygenation", "Increased risk of ischemia", "Lower blood pressure", "Reduced cholesterol"], correct: "Increased risk of ischemia" }
+],
+  lecture3: [
+  { q: "Nursing is best described as:", options: ["Only a science", "Both an art and a science", "Only an art", "Purely an administrative role"], correct: "Both an art and a science" },
+
+  { q: "Who was the first professional Muslim female nurse in history?", options: ["Florence Nightingale", "Clara Barton", "Rufaida Al-Aslamiyah", "Virginia Henderson"], correct: "Rufaida Al-Aslamiyah" },
+
+  { q: "Florence Nightingale is known as:", options: ["The founder of modern medicine", "The founder of modern nursing", "The first surgeon", "The inventor of anesthesia"], correct: "The founder of modern nursing" },
+
+  { q: "Florence Nightingale established the first nursing school in:", options: ["Paris, 1850", "London, 1860", "New York, 1870", "Cairo, 1855"], correct: "London, 1860" },
+
+  { q: "Clara Barton is associated with:", options: ["Founding the first nursing school", "Forming the American Red Cross", "Developing the PICO framework", "Introducing evidence-based practice"], correct: "Forming the American Red Cross" },
+
+  { q: "According to WHO, nursing encompasses care for individuals in all ages in:", options: ["Hospitals only", "All settings, sick or well", "Surgical units only", "Pediatric units only"], correct: "All settings, sick or well" },
+
+  { q: "A nurse is defined by WHO as someone who has completed:", options: ["Any health education program", "A basic nursing education program and is qualified to practice", "Only clinical training without formal education", "A degree in medicine"], correct: "A basic nursing education program and is qualified to practice" },
+
+  { q: "Nursing is considered a profession because it has:", options: ["High salary", "A specialized body of knowledge, code of ethics, and professional organization", "Political influence", "Access to hospitals"], correct: "A specialized body of knowledge, code of ethics, and professional organization" },
+
+  { q: "The nursing role of 'Provider of Care' includes:", options: ["Managing hospital finances", "Assessing health status and implementing nursing care plans", "Teaching medical students", "Conducting medical research only"], correct: "Assessing health status and implementing nursing care plans" },
+
+  { q: "The nurse as a manager works as a:", options: ["Research coordinator", "Supervisor of nursing personnel at different levels", "Physician assistant", "Hospital administrator only"], correct: "Supervisor of nursing personnel at different levels" },
+
+  { q: "A nurse educator must be a:", options: ["Clinical pharmacist", "Qualified registered professional nurse with post-basic education in nursing specialty", "Medical doctor", "Hospital manager"], correct: "Qualified registered professional nurse with post-basic education in nursing specialty" },
+
+  { q: "Counseling in nursing involves helping a client to:", options: ["Choose medications", "Recognize and cope with stressful problems and promote personal growth", "Manage hospital billing", "Plan surgical procedures"], correct: "Recognize and cope with stressful problems and promote personal growth" },
+
+  { q: "The scope of nursing practice includes all EXCEPT:", options: ["Health promotion", "Performing surgery independently", "Palliative care", "Rehabilitative care"], correct: "Performing surgery independently" },
+
+  { q: "Which setting is included in the scope of nursing practice?", options: ["Only hospitals", "Hospitals, clinics, community centers, schools, home care", "Only community health centers", "Only military settings"], correct: "Hospitals, clinics, community centers, schools, home care" },
+
+  { q: "Community health nurses were historically called all EXCEPT:", options: ["District nurses", "Visiting nurses", "Psychiatric nurses", "Public health nurses"], correct: "Psychiatric nurses" },
+
+  { q: "Mental health nursing practice concentrates on care of those with:", options: ["Surgical wounds", "Emotional or stress-related concerns", "Orthopedic injuries", "Cardiac conditions"], correct: "Emotional or stress-related concerns" },
+
+  { q: "Nurse responsibilities to patients include:", options: ["Performing surgical procedures", "Giving care regardless of race, creed, color, or status", "Prescribing medications independently", "Managing hospital budgets"], correct: "Giving care regardless of race, creed, color, or status" },
+
+  { q: "Which ethical principle in nursing means 'doing good'?", options: ["Autonomy", "Non-maleficence", "Beneficence", "Justice"], correct: "Beneficence" },
+
+  { q: "'Non-maleficence' in nursing means:", options: ["Advocating for patient rights", "Doing no harm", "Ensuring fair treatment", "Respecting patient decisions"], correct: "Doing no harm" },
+
+  { q: "Which ethical principle refers to protecting patient information?", options: ["Justice", "Autonomy", "Confidentiality", "Beneficence"], correct: "Confidentiality" },
+
+  { q: "Which is a quality of a professional nurse?", options: ["Impatience", "Compassion", "Avoidance of communication", "Inflexibility"], correct: "Compassion" },
+
+  { q: "Critical thinking in nursing involves:", options: ["Following orders without analysis", "Rational analysis, problem-solving, and decision-making", "Avoiding patient interaction", "Focusing only on technical skills"], correct: "Rational analysis, problem-solving, and decision-making" },
+
+  { q: "The nurse as an 'expert consultant' provides:", options: ["Financial advice", "Counseling to help patients cope with psychological or social problems", "Surgical services", "Administrative support"], correct: "Counseling to help patients cope with psychological or social problems" },
+
+  { q: "Rufaida Al-Aslamiyah was from:", options: ["Egypt", "Madinah (among the Ansar)", "Mecca", "Turkey"], correct: "Madinah (among the Ansar)" },
+
+  { q: "The American Red Cross provides all EXCEPT:", options: ["Disaster relief", "Blood collection and distribution", "Nursing education degrees", "Military family support"], correct: "Nursing education degrees" },
+
+  { q: "Which ancient period description of nursing is correct?", options: ["Focused on surgery and pharmacology", "Care provided by family members and religious groups for basic comfort", "Led by professional nurses with formal education", "Based on evidence-based guidelines"], correct: "Care provided by family members and religious groups for basic comfort" },
+
+  { q: "Modern nursing development includes:", options: ["Elimination of nursing education", "Emergence of specialization and research-based practice", "Only traditional care methods", "Removal of advanced practice roles"], correct: "Emergence of specialization and research-based practice" },
+
+  { q: "Nursing involves knowledge, skills, and attitudes aimed at assisting the individual:", options: ["Only in illness", "In both health and illness to avoid complications", "Only in surgical settings", "Only in emergencies"], correct: "In both health and illness to avoid complications" },
+
+  { q: "A patient advocate nurse:", options: ["Ignores patient concerns", "Treats patients with concern regardless of economic status", "Prioritizes hospital policies over patient needs", "Avoids patient education"], correct: "Treats patients with concern regardless of economic status" },
+
+  { q: "The nurse should not leave a patient without:", options: ["Notifying the media", "Proper permission, resignation, or relief", "Hospital administrator approval only", "Patient family consent only"], correct: "Proper permission, resignation, or relief" },
+
+  { q: "Which is TRUE about mental health nursing?", options: ["It only serves inpatient hospital units", "Advanced-practice mental health nurses can provide psychotherapy in private practice", "It excludes family therapy", "It focuses only on medication management"], correct: "Advanced-practice mental health nurses can provide psychotherapy in private practice" },
+
+  { q: "'Justice' in nursing ethics means:", options: ["Reporting misconduct only", "Fair treatment for all patients", "Protecting confidential information", "Doing no harm"], correct: "Fair treatment for all patients" },
+
+  { q: "Which characteristic makes nursing a profession?", options: ["Wearing a uniform", "Autonomy in practice and a code of ethics", "Working in a hospital", "Having a title"], correct: "Autonomy in practice and a code of ethics" },
+
+  { q: "Nursing care plans include:", options: ["Medication prescriptions only", "Goals, activities, implementation, and evaluation of care", "Surgical plans", "Administrative schedules"], correct: "Goals, activities, implementation, and evaluation of care" },
+
+  { q: "The nurse as teacher:", options: ["Only teaches medical students", "Teaches both theory and practice, adapting to advances in science and technology", "Is not required to be a registered nurse", "Only provides on-the-job training"], correct: "Teaches both theory and practice, adapting to advances in science and technology" },
+
+  { q: "A head nurse manages:", options: ["The entire hospital", "Nursing personnel at a specific unit", "Only surgical staff", "Hospital finances"], correct: "Nursing personnel at a specific unit" },
+
+  { q: "The nursing care plan requires:", options: ["Physician approval only", "Assessment, planning, implementation, and evaluation", "Pharmacist input only", "Patient signature only"], correct: "Assessment, planning, implementation, and evaluation" },
+
+  { q: "Intensive care units (ICUs) require nurses who are skilled in:", options: ["Teaching only", "Technologically sophisticated critical care", "Community health visits", "Psychiatric counseling"], correct: "Technologically sophisticated critical care" },
+
+  { q: "Patient involvement in care is described as:", options: ["Optional at nurse's discretion", "Encouraged to allow patient/family participation in care", "Restricted to medical staff", "Limited to emergencies"], correct: "Encouraged to allow patient/family participation in care" },
+
+  { q: "Emotional stability is a nursing quality that helps nurses:", options: ["Avoid patient interaction", "Handle emotionally challenging situations calmly", "Focus only on technical skills", "Prioritize administrative tasks"], correct: "Handle emotionally challenging situations calmly" },
+
+  { q: "Which is NOT a scope of nursing practice?", options: ["Disease prevention", "Curative care", "Prescribing complex surgeries independently", "Palliative care"], correct: "Prescribing complex surgeries independently" },
+
+  { q: "The nursing profession is described as dynamic, scientific, and:", options: ["Administrative", "Humanitarian", "Political", "Commercial"], correct: "Humanitarian" },
+
+  { q: "'Autonomy' in nursing ethics means:", options: ["Doing no harm", "Respecting patient decisions", "Ensuring fair treatment", "Protecting patient information"], correct: "Respecting patient decisions" },
+
+  { q: "The nurse's role includes providing holistic care, which means:", options: ["Focusing only on physical symptoms", "Addressing physical, emotional, social, and spiritual needs", "Only following medical orders", "Limiting care to inpatients"], correct: "Addressing physical, emotional, social, and spiritual needs" },
+
+  { q: "Knowledge of disease mechanisms and medications is required because:", options: ["It replaces clinical experience", "Nurses must apply it to the patient-based nursing care plan", "It is only needed by physicians", "It is optional for bedside nurses"], correct: "Nurses must apply it to the patient-based nursing care plan" },
+
+  { q: "Responsibility as a nursing quality includes:", options: ["Delegating all tasks", "Being accountable for patient care and professional actions", "Avoiding documentation", "Working only when supervised"], correct: "Being accountable for patient care and professional actions" },
+
+  { q: "Which nursing setting involves home visits?", options: ["Operating room nursing", "Home care nursing", "Intensive care nursing", "Emergency department nursing"], correct: "Home care nursing" },
+
+  { q: "A nurse must stay updated on new:", options: ["Hospital architecture trends", "Policies, practices, and procedures", "Administrative strategies only", "Financial regulations"], correct: "Policies, practices, and procedures" },
+
+  { q: "The American Red Cross provides which service?", options: ["Nursing licensure", "Blood collection, processing, and distribution", "Nursing degree programs", "Pharmaceutical research"], correct: "Blood collection, processing, and distribution" },
+
+  { q: "Patience as a nursing quality is essential for:", options: ["Quick financial transactions", "Providing calm, compassionate care to patients with complex needs", "Avoiding patient education", "Completing administrative reports"], correct: "Providing calm, compassionate care to patients with complex needs" }
+],
+  lecture4: [
+  { q: "The human elimination (excretory) system removes:", options: ["Nutrients and vitamins", "Waste and toxins to maintain homeostasis", "Oxygen and carbon dioxide only", "Hormones and enzymes"], correct: "Waste and toxins to maintain homeostasis" },
+
+  { q: "Which organ filters urine in the urinary system?", options: ["Liver", "Skin", "Kidneys", "Lungs"], correct: "Kidneys" },
+
+  { q: "Which organ expels CO2 as part of elimination?", options: ["Kidneys", "Skin", "Large intestine", "Lungs"], correct: "Lungs" },
+
+  { q: "Urinary frequency is defined as voiding more often than:", options: ["2–3 times per day", "4–6 times per day", "8–10 times per day", "Once per day"], correct: "4–6 times per day" },
+
+  { q: "A sudden strong desire to void is called:", options: ["Polyuria", "Urgency", "Dysuria", "Nocturia"], correct: "Urgency" },
+
+  { q: "Urinary incontinence means:", options: ["Painful urination", "Inability to control urinary or bowel elimination", "Reduced urine production", "Frequent urination at night"], correct: "Inability to control urinary or bowel elimination" },
+
+  { q: "Polyuria can cause all EXCEPT:", options: ["Intense thirst", "Dehydration", "Oliguria", "Weight loss"], correct: "Oliguria" },
+
+  { q: "Which condition is associated with polyuria?", options: ["Anuria", "Diabetes mellitus", "Hypertension", "Asthma"], correct: "Diabetes mellitus" },
+
+  { q: "Anuria means urine output of:", options: ["More than 2000 mL/24 hr", "400–800 mL/24 hr", "100 mL or less in 24 hours", "800–1200 mL/24 hr"], correct: "100 mL or less in 24 hours" },
+
+  { q: "Urinary retention is caused by all EXCEPT:", options: ["Prostatic hypertrophy", "Surgery", "Excessive fluid intake", "Some medications"], correct: "Excessive fluid intake" },
+
+  { q: "Oliguria is urine output less than:", options: ["100 mL/24 hr", "400 mL/24 hr", "600 mL/24 hr", "1000 mL/24 hr"], correct: "400 mL/24 hr" },
+
+  { q: "Residual urine is:", options: ["Urine produced at night", "More than 50 mL remaining in the bladder after voiding", "Normal urine output", "Urine with bacteria"], correct: "More than 50 mL remaining in the bladder after voiding" },
+
+  { q: "Dysuria refers to:", options: ["Painful urination", "Frequent urination", "Absent urination", "Excessive urination"], correct: "Painful urination" },
+
+  { q: "Nocturia means:", options: ["Painful urination", "Waking at night to urinate", "Inability to urinate", "Urine with blood"], correct: "Waking at night to urinate" },
+
+  { q: "Which of the following is a cause of urinary frequency?", options: ["Dehydration", "Urinary Tract Infection (UTI)", "Prostatic hypertrophy causing retention", "High sodium diet"], correct: "Urinary Tract Infection (UTI)" },
+
+  { q: "Urinary incontinence patients at highest risk include those with:", options: ["Good cardiovascular health", "History of UTI, surgery, trauma, multiple vaginal births", "Low fluid intake", "Strong pelvic floor muscles"], correct: "History of UTI, surgery, trauma, multiple vaginal births" },
+
+  { q: "Enuresis refers to:", options: ["Absence of urine", "Involuntary urination, often called bedwetting", "Painful urination", "Excess urine production"], correct: "Involuntary urination, often called bedwetting" },
+
+  { q: "Normal urine characteristics include all EXCEPT:", options: ["Amber/yellow color", "Clear appearance", "Cloudy turbid appearance", "Slightly acidic pH"], correct: "Cloudy turbid appearance" },
+
+  { q: "Which condition involves the absence of kidney urine production?", options: ["Polyuria", "Oliguria", "Anuria", "Nocturia"], correct: "Anuria" },
+
+  { q: "Bowel elimination is also called:", options: ["Micturition", "Defecation", "Filtration", "Digestion"], correct: "Defecation" },
+
+  { q: "Factors promoting intestinal elimination include:", options: ["Pain during defecation", "Stress-free environment", "Dehydration", "Inactivity"], correct: "Stress-free environment" },
+
+  { q: "Constipation is characterized by:", options: ["Frequent loose stools", "Difficulty passing hard, dry stools", "Involuntary loss of stool", "Watery diarrhea"], correct: "Difficulty passing hard, dry stools" },
+
+  { q: "Fecal impaction occurs when:", options: ["Stools are loose and watery", "Hard stool becomes fixed in the rectum and cannot be expelled", "The bowel is overactive", "Gas is trapped in the intestine"], correct: "Hard stool becomes fixed in the rectum and cannot be expelled" },
+
+  { q: "Which is a common nursing intervention for constipation?", options: ["Restricting fluid intake", "Encouraging fluid intake and high-fiber diet", "Prescribing antibiotics", "Applying ice packs"], correct: "Encouraging fluid intake and high-fiber diet" },
+
+  { q: "Diarrhea is best described as:", options: ["Hard stools passed infrequently", "Frequent loose or watery stools", "Complete absence of bowel movements", "Involuntary passage of stool"], correct: "Frequent loose or watery stools" },
+
+  { q: "Anal incontinence means:", options: ["Painful defecation", "Inability to control passage of stool or gas", "Constipation", "Reduced bowel motility"], correct: "Inability to control passage of stool or gas" },
+
+  { q: "Intestinal distension is caused by:", options: ["Excessive fluid intake", "Accumulation of gas or fluid in the intestines", "Frequent defecation", "Strong peristalsis"], correct: "Accumulation of gas or fluid in the intestines" },
+
+  { q: "A hemorrhoidectomy is surgery to:", options: ["Remove part of the large intestine", "Remove enlarged veins around the anus", "Create a colostomy", "Repair a rectal prolapse"], correct: "Remove enlarged veins around the anus" },
+
+  { q: "Which factor impairs intestinal elimination?", options: ["Regular exercise", "High-fiber diet", "Pain during defecation", "Adequate hydration"], correct: "Pain during defecation" },
+
+  { q: "Hypertrophy means:", options: ["Shrinkage of an organ", "Enlargement of an organ from increased cell size", "Inflammation of an organ", "Atrophy of tissue"], correct: "Enlargement of an organ from increased cell size" },
+
+  { q: "Causes of oliguria include:", options: ["Excessive fluid intake", "Lack of fluid intake and dehydration", "Diabetes insipidus", "UTI"], correct: "Lack of fluid intake and dehydration" },
+
+  { q: "Prostatic hypertrophy is a cause of:", options: ["Polyuria", "Urinary retention", "Urinary incontinence only", "Anuria"], correct: "Urinary retention" },
+
+  { q: "Which urinary test involves checking the arterial blood gas?", options: ["Urine culture", "Urinalysis", "Blood test for ischemia investigation", "ABG test to assess oxygenation"], correct: "ABG test to assess oxygenation" },
+
+  { q: "Restrict fluid intake in urinary retention patients because:", options: ["It reduces kidney workload", "Urine accumulates in the urinary bladder", "It treats incontinence", "It prevents UTI"], correct: "Urine accumulates in the urinary bladder" },
+
+  { q: "The large intestine is responsible for:", options: ["Filtering blood", "Eliminating solid waste", "Absorbing proteins", "Producing bile"], correct: "Eliminating solid waste" },
+
+  { q: "A urinary catheter may be used when a patient has:", options: ["Polyuria", "Urinary retention and inability to void", "Urinary frequency", "Oliguria"], correct: "Urinary retention and inability to void" },
+
+  { q: "Laser therapy for hemorrhoids is an example of:", options: ["Medical treatment with medications", "Surgical treatment", "Lifestyle modification", "Dietary intervention"], correct: "Surgical treatment" },
+
+  { q: "Which factors influence urinary elimination?", options: ["Room temperature and light", "Fluid intake, food, medications, and psychological factors", "Nursing shift timing", "Patient age only"], correct: "Fluid intake, food, medications, and psychological factors" },
+
+  { q: "Which is a sign of intestinal distension?", options: ["Hard stools", "Abdominal bloating and cramping", "Watery stools", "Rectal bleeding"], correct: "Abdominal bloating and cramping" },
+
+  { q: "The urinary system consists of kidneys, ureters, bladder, and:", options: ["Liver", "Urethra", "Colon", "Rectum"], correct: "Urethra" },
+
+  { q: "Which statement about fecal impaction is TRUE?", options: ["It presents with watery diarrhea that cannot be controlled", "Hard stool is fixed in the rectum and cannot be expelled", "It is caused by excessive laxative use", "It occurs only in young patients"], correct: "Hard stool is fixed in the rectum and cannot be expelled" },
+
+  { q: "Normal urine output per 24 hours in an adult is approximately:", options: ["200–400 mL", "1000–2000 mL", "3000–4000 mL", "5000–6000 mL"], correct: "1000–2000 mL" },
+
+  { q: "Which condition requires nursing intervention of digital removal of stool?", options: ["Diarrhea", "Fecal impaction", "Anal incontinence", "Intestinal distension"], correct: "Fecal impaction" },
+
+  { q: "Retention with overflow means:", options: ["No urine is produced", "The bladder overfills and urine leaks involuntarily", "Urine is produced in excess", "Kidneys fail completely"], correct: "The bladder overfills and urine leaks involuntarily" },
+
+  { q: "Stress is a cause of:", options: ["Anuria", "Urinary frequency and urgency", "Oliguria", "Polyuria only"], correct: "Urinary frequency and urgency" },
+
+  { q: "The primary key organs in the human elimination system include kidneys, lungs, skin, and:", options: ["Heart", "Large intestine", "Small intestine", "Pancreas"], correct: "Large intestine" },
+
+  { q: "Enema is a nursing intervention used for:", options: ["Urinary incontinence", "Constipation and fecal impaction", "Polyuria", "Urinary retention"], correct: "Constipation and fecal impaction" },
+
+  { q: "Which factor can cause diarrhea?", options: ["High-fiber diet alone", "Infection, food intolerance, or medications", "Dehydration", "Excessive exercise"], correct: "Infection, food intolerance, or medications" },
+
+  { q: "The act of micturition refers to:", options: ["Defecation", "Urination (voiding)", "Digestion", "Sweating"], correct: "Urination (voiding)" },
+
+  { q: "Signs of urinary tract infection (UTI) include:", options: ["Decreased urge to void", "Burning on urination, frequency, and cloudy urine", "Reduced urine output", "Dark, concentrated urine only"], correct: "Burning on urination, frequency, and cloudy urine" },
+
+  { q: "A stress-free environment promotes intestinal elimination by:", options: ["Increasing gut motility artificially", "Reducing nervous system inhibition that can slow bowel function", "Providing medications", "Restricting oral intake"], correct: "Reducing nervous system inhibition that can slow bowel function" }
+],
+  lecture5: [
+  { q: "Sleep is essential for:", options: ["Only physical health", "Physical health, mental well-being, and cognitive function", "Only cognitive function", "Hormonal regulation only"], correct: "Physical health, mental well-being, and cognitive function" },
+
+  { q: "Sleep strengthens memory consolidation and learning in the:", options: ["Heart", "Brain", "Kidneys", "Liver"], correct: "Brain" },
+
+  { q: "Which hormones does sleep regulate for weight management?", options: ["Insulin and glucagon only", "Hunger and satiety hormones", "Cortisol and adrenaline only", "Growth hormone only"], correct: "Hunger and satiety hormones" },
+
+  { q: "Insomnia is characterized by:", options: ["Sleeping too much", "Difficulty initiating or maintaining sleep", "Excessive daytime sleepiness with sudden sleep attacks", "Involuntary leg movements during sleep"], correct: "Difficulty initiating or maintaining sleep" },
+
+  { q: "Sleep apnea is characterized by:", options: ["Difficulty falling asleep", "Repeated pauses in breathing during sleep", "Excessive leg movements", "Sleepwalking episodes"], correct: "Repeated pauses in breathing during sleep" },
+
+  { q: "Restless Leg Syndrome (RLS) causes:", options: ["Breathing pauses during sleep", "Unpleasant sensations in legs with an urge to move them, especially at rest", "Excessive daytime sleepiness", "Sudden muscle weakness"], correct: "Unpleasant sensations in legs with an urge to move them, especially at rest" },
+
+  { q: "Advanced Sleep Phase Disorder (ASPD) involves:", options: ["Difficulty staying awake in the evening", "Sleeping and waking earlier than desired", "Frequent nighttime awakenings", "Sleep paralysis"], correct: "Sleeping and waking earlier than desired" },
+
+  { q: "Which tool is used to evaluate sleep quality patterns?", options: ["Visual Analog Scale", "Pittsburgh Sleep Quality Index", "Glasgow Coma Scale", "PICO framework"], correct: "Pittsburgh Sleep Quality Index" },
+
+  { q: "A sleep study is also called:", options: ["Electroencephalography (EEG)", "Polysomnography", "Electrocardiography (EKG)", "Electromyography"], correct: "Polysomnography" },
+
+  { q: "Sleep deprivation can lead to:", options: ["Improved concentration", "Cognitive impairment, mood changes, and health problems", "Reduced stress levels", "Better immune function"], correct: "Cognitive impairment, mood changes, and health problems" },
+
+  { q: "Which biological rhythm regulates the sleep-wake cycle?", options: ["Circadian rhythm", "Ultradian rhythm", "Infradian rhythm", "Seasonal rhythm"], correct: "Circadian rhythm" },
+
+  { q: "REM sleep is associated with:", options: ["Deep dreamless sleep", "Dreaming, memory consolidation, and emotional processing", "Physical restoration only", "Reduced brain activity"], correct: "Dreaming, memory consolidation, and emotional processing" },
+
+  { q: "NREM sleep stages include all EXCEPT:", options: ["Stage 1 (light sleep)", "Stage 2 (sleep spindles)", "Stage 3 (deep sleep)", "Stage 4 (REM dreaming)"], correct: "Stage 4 (REM dreaming)" },
+
+  { q: "Which is a common cause of sleep disorders?", options: ["Regular exercise", "Stress, anxiety, poor sleep hygiene, and medical conditions", "Consistent sleep schedule", "Adequate nutrition"], correct: "Stress, anxiety, poor sleep hygiene, and medical conditions" },
+
+  { q: "Narcolepsy is characterized by:", options: ["Difficulty falling asleep", "Excessive daytime sleepiness and sudden sleep attacks", "Breathing pauses during sleep", "Leg movements at rest"], correct: "Excessive daytime sleepiness and sudden sleep attacks" },
+
+  { q: "Parasomnias include:", options: ["Insomnia and sleep apnea", "Sleepwalking, night terrors, and sleep paralysis", "Narcolepsy and hypersomnia", "RLS and ASPD"], correct: "Sleepwalking, night terrors, and sleep paralysis" },
+
+  { q: "Which nursing assessment is key for sleep disorders?", options: ["Blood pressure monitoring", "Sleep history including bedtime routines and sleep patterns", "Urine analysis", "Cardiac monitoring"], correct: "Sleep history including bedtime routines and sleep patterns" },
+
+  { q: "Sleep deprivation increases risk of:", options: ["Lower blood pressure", "Cardiovascular disease, obesity, and diabetes", "Better healing", "Improved immunity"], correct: "Cardiovascular disease, obesity, and diabetes" },
+
+  { q: "Which is a non-pharmacological management of insomnia?", options: ["Sedative-hypnotics", "Cognitive Behavioral Therapy for Insomnia (CBT-I)", "Opioid analgesics", "Antidepressants as first-line only"], correct: "Cognitive Behavioral Therapy for Insomnia (CBT-I)" },
+
+  { q: "Good sleep hygiene includes:", options: ["Irregular sleep schedule", "Consistent bedtime, dark/quiet room, and avoiding screens before sleep", "Caffeine consumption before bed", "Exercising vigorously at night"], correct: "Consistent bedtime, dark/quiet room, and avoiding screens before sleep" },
+
+  { q: "A patient with sleep apnea is often treated with:", options: ["Sleeping pills only", "Continuous Positive Airway Pressure (CPAP)", "Antidepressants", "Melatonin exclusively"], correct: "Continuous Positive Airway Pressure (CPAP)" },
+
+  { q: "Which population is at highest risk for sleep disorders?", options: ["Young healthy adults with regular schedules", "Healthcare workers, elderly, and those with chronic illness", "Athletes in training", "Children under 5 years"], correct: "Healthcare workers, elderly, and those with chronic illness" },
+
+  { q: "Sleep deprivation in nurses can lead to:", options: ["Improved clinical decision-making", "Medical errors and reduced patient safety", "Better patient communication", "Enhanced physical endurance"], correct: "Medical errors and reduced patient safety" },
+
+  { q: "The goal for a patient with insomnia is:", options: ["Complete bed rest during the day", "Establishing a restful sleep routine and falling asleep within 30 minutes", "Taking sedatives every night", "Sleeping 12 or more hours"], correct: "Establishing a restful sleep routine and falling asleep within 30 minutes" },
+
+  { q: "Which factor causes sleep disorders in nurses specifically?", options: ["Working regular day shifts", "Night shifts and irregular work schedules", "Short working hours", "Minimal patient workload"], correct: "Night shifts and irregular work schedules" },
+
+  { q: "Daytime napping to compensate for poor night sleep is:", options: ["Always recommended", "Can worsen insomnia by reducing sleep drive at night", "The best treatment for insomnia", "Has no effect on sleep patterns"], correct: "Can worsen insomnia by reducing sleep drive at night" },
+
+  { q: "Sleep disorders can affect which aspect of nursing care?", options: ["Only documentation", "Clinical judgment, communication, and patient safety", "Only medication administration", "Only physical assessments"], correct: "Clinical judgment, communication, and patient safety" },
+
+  { q: "Which condition involves waking up much earlier than intended?", options: ["Sleep apnea", "Insomnia (early morning awakening type)", "Narcolepsy", "Parasomnias"], correct: "Insomnia (early morning awakening type)" },
+
+  { q: "Which intervention helps shift workers maintain better sleep?", options: ["Drinking caffeinated beverages before sleep", "Using blackout curtains and maintaining consistent sleep times", "Working longer shifts to increase fatigue", "Avoiding all exercise"], correct: "Using blackout curtains and maintaining consistent sleep times" },
+
+  { q: "Polysomnography measures which parameters?", options: ["Blood pressure and heart rate only", "Brain waves, oxygen levels, heart rate, and body movements during sleep", "Blood glucose and hormone levels", "Urine output and electrolytes"], correct: "Brain waves, oxygen levels, heart rate, and body movements during sleep" },
+
+  { q: "Which sleep disorder is associated with obesity and snoring?", options: ["Restless Leg Syndrome", "Obstructive Sleep Apnea", "Narcolepsy", "Advanced Sleep Phase Disorder"], correct: "Obstructive Sleep Apnea" },
+
+  { q: "Melatonin is a hormone that:", options: ["Keeps the body awake", "Regulates the sleep-wake cycle by promoting sleep", "Increases metabolism", "Controls blood pressure"], correct: "Regulates the sleep-wake cycle by promoting sleep" },
+
+  { q: "A nursing outcome for a patient with sleep problems includes:", options: ["Patient sleeps 2–3 hours per night", "Patient establishes a restful sleep routine with fewer awakenings", "Patient avoids all sleep completely", "Patient relies solely on sedatives"], correct: "Patient establishes a restful sleep routine with fewer awakenings" },
+
+  { q: "Which assessment tool helps evaluate sleep disorders?", options: ["Glasgow Coma Scale", "Pittsburgh Sleep Quality Index", "Braden Scale", "Morse Fall Scale"], correct: "Pittsburgh Sleep Quality Index" },
+
+  { q: "Sleep is essential for energy conservation and:", options: ["Increasing cortisol levels", "Physical safety by reducing fatigue-related accidents", "Suppressing immune function", "Reducing brain activity permanently"], correct: "Physical safety by reducing fatigue-related accidents" },
+
+  { q: "Which of the following best describes chronic insomnia?", options: ["Difficulty sleeping for 1–2 nights", "Persistent sleep difficulties at least 3 nights per week for 3 months or more", "Sleeping more than 12 hours per day", "Complete inability to sleep for 72 hours"], correct: "Persistent sleep difficulties at least 3 nights per week for 3 months or more" },
+
+  { q: "Hypersomnia means:", options: ["Inability to sleep", "Excessive sleepiness or sleeping too much", "Irregular sleep schedule", "Sleep paralysis"], correct: "Excessive sleepiness or sleeping too much" },
+
+  { q: "Adequate sleep supports the immune system by:", options: ["Suppressing immune responses", "Allowing the body to produce cytokines needed to fight infection", "Increasing inflammatory markers", "Reducing white blood cell count"], correct: "Allowing the body to produce cytokines needed to fight infection" },
+
+  { q: "Which medication class is commonly used for sleep disorders?", options: ["Antibiotics", "Sedative-hypnotics (e.g., benzodiazepines)", "Antihypertensives only", "Anticoagulants"], correct: "Sedative-hypnotics (e.g., benzodiazepines)" },
+
+  { q: "Circadian rhythm disruption is a known consequence of:", options: ["Regular daytime work schedules", "Night shift work and jet lag", "Adequate exercise", "Consistent meal times"], correct: "Night shift work and jet lag" },
+
+  { q: "Sleep disorders in elderly patients are often linked to:", options: ["Increased melatonin production", "Reduced melatonin production and chronic medical conditions", "Better sleep architecture", "Longer deep sleep stages"], correct: "Reduced melatonin production and chronic medical conditions" },
+
+  { q: "Which nursing intervention addresses sleep promotion?", options: ["Frequent interruptions for vital signs at night", "Clustering care to minimize nighttime disturbances", "Bright lighting throughout the night", "Playing loud background music"], correct: "Clustering care to minimize nighttime disturbances" },
+
+  { q: "Chronic sleep deprivation increases cortisol levels, which can lead to:", options: ["Better emotional regulation", "Increased stress, weight gain, and hypertension", "Improved metabolism", "Reduced blood glucose"], correct: "Increased stress, weight gain, and hypertension" },
+
+  { q: "A sleep diary helps by:", options: ["Replacing polysomnography", "Tracking sleep patterns, habits, and potential contributing factors", "Diagnosing sleep apnea definitively", "Prescribing medications"], correct: "Tracking sleep patterns, habits, and potential contributing factors" },
+
+  { q: "Which is TRUE about sleep needs across the lifespan?", options: ["All age groups need the same hours of sleep", "Infants need more sleep than adults; elderly may need slightly less", "Teenagers need the least sleep", "Sleep needs decrease continuously from birth"], correct: "Infants need more sleep than adults; elderly may need slightly less" },
+
+  { q: "Night terrors are classified as:", options: ["REM sleep disorders", "Non-REM parasomnias", "Insomnia variants", "Sleep apnea subtypes"], correct: "Non-REM parasomnias" },
+
+  { q: "Relaxation techniques for sleep include:", options: ["Vigorous exercise before bed", "Deep breathing, progressive muscle relaxation, and meditation", "Consuming large meals before bed", "Screen time before sleep"], correct: "Deep breathing, progressive muscle relaxation, and meditation" },
+
+  { q: "Sleep problems in nurses can be reduced by:", options: ["Working consecutive overnight shifts without breaks", "Rotating shifts slowly, using naps strategically, and optimizing sleep environment", "Drinking coffee throughout the night", "Avoiding all natural light"], correct: "Rotating shifts slowly, using naps strategically, and optimizing sleep environment" },
+
+  { q: "Which statement about sleep apnea is TRUE?", options: ["It only affects overweight individuals", "It involves repeated cessation of breathing during sleep and can cause hypoxia", "It only occurs in children", "It has no health consequences"], correct: "It involves repeated cessation of breathing during sleep and can cause hypoxia" },
+
+  { q: "The nursing assessment for sleep should include:", options: ["Vital signs only", "Sleep history, patterns, contributing factors, and use of sleep aids", "Medication reconciliation only", "Laboratory values only"], correct: "Sleep history, patterns, contributing factors, and use of sleep aids" }
+],
+  lecture6: [
+  { q: "Palliative care is specialized medical care for people living with:", options: ["Minor acute illness", "A serious illness", "Only terminal cancer", "Surgical recovery only"], correct: "A serious illness" },
+
+  { q: "The primary goal of palliative care is to:", options: ["Cure the illness", "Improve quality of life for the patient and family", "Provide only end-of-life care", "Replace curative treatment"], correct: "Improve quality of life for the patient and family" },
+
+  { q: "Palliative care is appropriate:", options: ["Only when curative treatment stops", "At any age and any stage of a serious illness", "Only in the last 6 months of life", "Only for cancer patients"], correct: "At any age and any stage of a serious illness" },
+
+  { q: "Palliative care can be provided:", options: ["Only in hospice settings", "Alongside curative treatment", "Only after curative treatment fails", "Only in hospitals"], correct: "Alongside curative treatment" },
+
+  { q: "Which professional is part of the palliative care team?", options: ["Chef", "Spiritual advisor (chaplain)", "Pharmacist only", "Radiologist only"], correct: "Spiritual advisor (chaplain)" },
+
+  { q: "Which illness is managed by palliative care?", options: ["Common cold", "Heart failure, cancer, and other serious chronic illnesses", "Minor fractures", "Seasonal allergies"], correct: "Heart failure, cancer, and other serious chronic illnesses" },
+
+  { q: "A major misunderstanding about palliative care is that:", options: ["It improves quality of life", "People think it is only for those near end of life", "It includes interdisciplinary teams", "It can be given alongside curative treatment"], correct: "People think it is only for those near end of life" },
+
+  { q: "Palliative care is appropriate for anyone with a chronic condition that:", options: ["Can be cured easily", "Interferes with quality of life", "Only affects younger patients", "Does not require hospitalization"], correct: "Interferes with quality of life" },
+
+  { q: "Which symptom can be improved by palliative care?", options: ["Fractured bone only", "Dyspnea, pain, nausea, and anxiety", "Skin rash only", "Allergic rhinitis only"], correct: "Dyspnea, pain, nausea, and anxiety" },
+
+  { q: "The palliative care team includes social workers because:", options: ["They prescribe medications", "They address psychosocial needs of patients and families", "They perform surgery", "They only manage finances"], correct: "They address psychosocial needs of patients and families" },
+
+  { q: "Palliative care is based on the patient's:", options: ["Prognosis", "Needs", "Financial status", "Age only"], correct: "Needs" },
+
+  { q: "Stage 1 of palliative care focuses on:", options: ["End-of-life sedation", "Creating a personalized care plan immediately after diagnosis", "Bereavement support", "Only symptom management"], correct: "Creating a personalized care plan immediately after diagnosis" },
+
+  { q: "Stage 2 of palliative care involves:", options: ["Surgical intervention", "Emotional, spiritual, and psychological support", "Prescribing chemotherapy", "Physical therapy only"], correct: "Emotional, spiritual, and psychological support" },
+
+  { q: "Stage 3 of palliative care addresses:", options: ["Bereavement counseling", "Early-stage symptom management and maintaining independence", "Intensive end-of-life sedation", "Family financial planning"], correct: "Early-stage symptom management and maintaining independence" },
+
+  { q: "Stage 4 of palliative care involves:", options: ["Curative treatment escalation", "Transitioning to end-of-life care ensuring dignity and comfort", "Surgical procedures", "Discharge planning for cure"], correct: "Transitioning to end-of-life care ensuring dignity and comfort" },
+
+  { q: "Stage 5 of palliative care focuses on:", options: ["Aggressive treatment", "Supporting family and loved ones through bereavement", "Chemotherapy side-effect management", "Resuming curative treatment"], correct: "Supporting family and loved ones through bereavement" },
+
+  { q: "Palliative care differs from hospice care in that:", options: ["They are the same", "Palliative care can be given at any stage and with curative treatment; hospice is specifically end-of-life", "Hospice starts at diagnosis", "Palliative care stops at end of life"], correct: "Palliative care can be given at any stage and with curative treatment; hospice is specifically end-of-life" },
+
+  { q: "Dyspnea in palliative care refers to:", options: ["Difficulty swallowing", "Difficulty breathing or breathlessness", "Nausea", "Loss of consciousness"], correct: "Difficulty breathing or breathlessness" },
+
+  { q: "Which of the following is a '7 C of palliative care'?", options: ["Cure", "Compassion", "Competition", "Control of all symptoms by surgery"], correct: "Compassion" },
+
+  { q: "Bereavement support in palliative care helps:", options: ["Treat the patient's illness", "Family and loved ones manage grief after the patient's passing", "Manage financial affairs", "Discharge planning"], correct: "Family and loved ones manage grief after the patient's passing" },
+
+  { q: "Which is a benefit of palliative care?", options: ["Guaranteeing cure", "Providing relief from symptoms and stress of illness", "Eliminating the need for family support", "Reducing hospital costs only"], correct: "Providing relief from symptoms and stress of illness" },
+
+  { q: "Living wills are discussed in which stage of palliative care?", options: ["Stage 3", "Stage 1 (creating a personalized care plan)", "Stage 5", "Stage 4"], correct: "Stage 1 (creating a personalized care plan)" },
+
+  { q: "Palliative care supports:", options: ["Only the patient", "Both patient and family", "Only healthcare workers", "Only terminally ill patients"], correct: "Both patient and family" },
+
+  { q: "Pain management in palliative care may include:", options: ["Only surgery", "Medications and non-pharmacological therapies", "Only antibiotics", "Radiology procedures only"], correct: "Medications and non-pharmacological therapies" },
+
+  { q: "Which healthcare setting can provide palliative care?", options: ["Hospitals only", "Hospitals, outpatient clinics, nursing homes, and home care", "Only hospices", "Only intensive care units"], correct: "Hospitals, outpatient clinics, nursing homes, and home care" },
+
+  { q: "The interdisciplinary approach in palliative care means:", options: ["One doctor manages everything", "Different healthcare professionals collaborate to address patient needs", "Only nurses provide care", "Family members replace healthcare providers"], correct: "Different healthcare professionals collaborate to address patient needs" },
+
+  { q: "Which symptom is commonly managed in palliative care?", options: ["Hypertension only", "Fatigue", "Broken bones only", "Acne"], correct: "Fatigue" },
+
+  { q: "Spiritual care in palliative care aims to:", options: ["Convert patient beliefs", "Support meaning, hope, and spiritual well-being", "Replace medical treatment", "Encourage isolation"], correct: "Support meaning, hope, and spiritual well-being" },
+
+  { q: "Palliative care communication should be:", options: ["Avoidant and minimal", "Honest, compassionate, and patient-centered", "Focused only on prognosis", "Limited to physicians"], correct: "Honest, compassionate, and patient-centered" },
+
+  { q: "Advance care planning includes:", options: ["Financial investment advice", "Discussing future healthcare wishes and decisions", "Scheduling surgeries", "Planning vacations"], correct: "Discussing future healthcare wishes and decisions" },
+
+  { q: "Which patient may benefit from palliative care?", options: ["A healthy athlete", "A patient with chronic heart failure", "Someone with seasonal flu", "A patient with minor cuts"], correct: "A patient with chronic heart failure" },
+
+  { q: "Nausea and vomiting in palliative care can be managed with:", options: ["Ignoring symptoms", "Antiemetics and supportive care", "Only surgery", "Exercise only"], correct: "Antiemetics and supportive care" },
+
+  { q: "One role of nurses in palliative care is:", options: ["Performing all surgeries", "Symptom assessment and emotional support", "Replacing physicians", "Handling insurance claims only"], correct: "Symptom assessment and emotional support" },
+
+  { q: "Quality of life in palliative care includes:", options: ["Only physical comfort", "Physical, emotional, social, and spiritual well-being", "Financial success only", "Absence of family involvement"], correct: "Physical, emotional, social, and spiritual well-being" },
+
+  { q: "Hospice care is generally intended for patients:", options: ["Expected to recover fully", "Near the end of life", "With minor illnesses", "Only children"], correct: "Near the end of life" },
+
+  { q: "Palliative care may help reduce:", options: ["Communication with family", "Hospital admissions and symptom burden", "Need for medications completely", "Healthcare teamwork"], correct: "Hospital admissions and symptom burden" },
+
+  { q: "Which emotional response is common in patients with serious illness?", options: ["Joy only", "Anxiety and depression", "No emotional reaction", "Excitement only"], correct: "Anxiety and depression" },
+
+  { q: "Caregiver support is important because:", options: ["Families are not affected", "Caregivers often experience stress and burnout", "Caregivers replace nurses", "It reduces all treatment costs"], correct: "Caregivers often experience stress and burnout" },
+
+  { q: "The palliative care approach emphasizes:", options: ["Cure at all costs", "Comfort, dignity, and patient preferences", "Only medication use", "Avoiding family involvement"], correct: "Comfort, dignity, and patient preferences" },
+
+  { q: "An example of non-pharmacological pain management is:", options: ["Antibiotics", "Relaxation techniques", "Chemotherapy", "Radiation therapy"], correct: "Relaxation techniques" },
+
+  { q: "Which statement about palliative care is TRUE?", options: ["It hastens death", "It improves comfort and quality of life", "It replaces all treatments", "It is only for cancer"], correct: "It improves comfort and quality of life" },
+
+  { q: "Family meetings in palliative care are useful for:", options: ["Avoiding communication", "Discussing goals of care and treatment decisions", "Replacing patient consent", "Financial negotiations only"], correct: "Discussing goals of care and treatment decisions" },
+
+  { q: "A chaplain in palliative care mainly provides:", options: ["Surgical assistance", "Spiritual and emotional support", "Medication administration", "Diagnostic testing"], correct: "Spiritual and emotional support" },
+
+  { q: "Which symptom may occur with advanced illness requiring palliative care?", options: ["Shortness of breath", "Perfect appetite", "Improved energy only", "No fatigue"], correct: "Shortness of breath" },
+
+  { q: "Palliative care for children:", options: ["Is not allowed", "Can be provided alongside curative treatment", "Only applies to adults", "Stops school participation"], correct: "Can be provided alongside curative treatment" },
+
+  { q: "Ethical decision-making in palliative care focuses on:", options: ["Ignoring patient wishes", "Respecting patient autonomy and values", "Reducing all treatments automatically", "Only physician opinions"], correct: "Respecting patient autonomy and values" },
+
+  { q: "One challenge in palliative care is:", options: ["Too much patient comfort", "Misunderstanding its purpose", "Lack of healthcare workers entirely", "Overuse in healthy patients"], correct: "Misunderstanding its purpose" },
+
+  { q: "Which symptom cluster is common in serious illness?", options: ["Pain, fatigue, and anxiety", "Improved appetite and energy", "No physical symptoms", "Only skin symptoms"], correct: "Pain, fatigue, and anxiety" },
+
+  { q: "The goal of end-of-life care is to:", options: ["Maximize invasive procedures", "Ensure comfort, dignity, and peace", "Cure all diseases", "Avoid family presence"], correct: "Ensure comfort, dignity, and peace" },
+
+  { q: "Palliative care encourages patients to:", options: ["Avoid discussing concerns", "Express goals, fears, and preferences", "Refuse all treatment", "Depend only on family"], correct: "Express goals, fears, and preferences" }
+],
+  lecture7: [
+  { q: "Stress is best defined as:", options: ["A disease only", "The body's response to demands or challenges", "A type of infection", "Complete emotional stability"], correct: "The body's response to demands or challenges" },
+
+  { q: "Which system is primarily activated during stress?", options: ["Digestive system", "Sympathetic nervous system", "Reproductive system", "Musculoskeletal system"], correct: "Sympathetic nervous system" },
+
+  { q: "Hans Selye is known for developing the:", options: ["Maslow hierarchy", "General Adaptation Syndrome (GAS)", "PICO model", "Nursing process"], correct: "General Adaptation Syndrome (GAS)" },
+
+  { q: "The first stage of General Adaptation Syndrome is:", options: ["Resistance", "Exhaustion", "Alarm reaction", "Recovery"], correct: "Alarm reaction" },
+
+  { q: "During the alarm stage, the body activates the:", options: ["Fight-or-flight response", "Digestive response", "Sleep cycle", "Immune suppression only"], correct: "Fight-or-flight response" },
+
+  { q: "The resistance stage occurs when:", options: ["The body collapses immediately", "The body attempts to adapt to the stressor", "Stress completely disappears", "The immune system stops functioning"], correct: "The body attempts to adapt to the stressor" },
+
+  { q: "The exhaustion stage happens when:", options: ["Stress improves health", "The body's resources become depleted after prolonged stress", "The person sleeps more", "Hormones stop working"], correct: "The body's resources become depleted after prolonged stress" },
+
+  { q: "Which hormone is commonly called the 'stress hormone'?", options: ["Insulin", "Melatonin", "Cortisol", "Estrogen"], correct: "Cortisol" },
+
+  { q: "Acute stress is:", options: ["Long-term ongoing stress", "Short-term stress response", "Always harmful", "A psychiatric disorder"], correct: "Short-term stress response" },
+
+  { q: "Chronic stress refers to:", options: ["Temporary stress lasting minutes", "Persistent long-term stress", "Normal relaxation", "Short bursts of anxiety"], correct: "Persistent long-term stress" },
+
+  { q: "Which physical symptom is associated with stress?", options: ["Bradycardia only", "Headache and muscle tension", "Improved digestion only", "Lower blood pressure always"], correct: "Headache and muscle tension" },
+
+  { q: "Stress can affect the cardiovascular system by causing:", options: ["Lower heart rate only", "Increased blood pressure and heart rate", "No effect on circulation", "Permanent oxygen increase"], correct: "Increased blood pressure and heart rate" },
+
+  { q: "Which emotional response is common with stress?", options: ["Calmness only", "Anxiety and irritability", "Improved concentration always", "Complete emotional numbness"], correct: "Anxiety and irritability" },
+
+  { q: "Stress management aims to:", options: ["Eliminate all responsibilities", "Reduce negative effects of stress and improve coping", "Increase anxiety", "Avoid all challenges"], correct: "Reduce negative effects of stress and improve coping" },
+
+  { q: "Which coping strategy is considered healthy?", options: ["Smoking", "Exercise and relaxation techniques", "Alcohol abuse", "Social isolation"], correct: "Exercise and relaxation techniques" },
+
+  { q: "Problem-focused coping involves:", options: ["Ignoring the stressor", "Addressing the cause of stress directly", "Avoiding all decisions", "Only emotional reactions"], correct: "Addressing the cause of stress directly" },
+
+  { q: "Emotion-focused coping aims to:", options: ["Solve every problem immediately", "Manage emotional responses to stress", "Increase stress exposure", "Eliminate all feelings"], correct: "Manage emotional responses to stress" },
+
+  { q: "Which relaxation technique helps reduce stress?", options: ["Sleep deprivation", "Deep breathing exercises", "Overworking", "Skipping meals"], correct: "Deep breathing exercises" },
+
+  { q: "Stress can weaken the immune system by:", options: ["Increasing white blood cells permanently", "Reducing the body's ability to fight infection", "Improving immunity only", "Preventing inflammation completely"], correct: "Reducing the body's ability to fight infection" },
+
+  { q: "Which factor can increase stress levels?", options: ["Good social support", "Financial difficulties", "Adequate sleep", "Regular exercise"], correct: "Financial difficulties" },
+
+  { q: "Burnout is commonly associated with:", options: ["Adequate rest", "Chronic workplace stress", "Healthy coping", "Improved motivation"], correct: "Chronic workplace stress" },
+
+  { q: "Nurses are at risk for stress بسبب:", options: ["Minimal workload", "Long shifts and emotional demands", "Too much free time", "Lack of patient interaction"], correct: "Long shifts and emotional demands" },
+
+  { q: "Which sign may indicate stress in a patient?", options: ["Stable appetite only", "Sleep disturbances", "Improved memory only", "Lower anxiety"], correct: "Sleep disturbances" },
+
+  { q: "Stress can contribute to gastrointestinal problems such as:", options: ["Improved digestion", "Ulcers and irritable bowel symptoms", "Permanent appetite increase", "No digestive changes"], correct: "Ulcers and irritable bowel symptoms" },
+
+  { q: "Which lifestyle habit helps manage stress?", options: ["Poor diet", "Regular physical activity", "Smoking cigarettes", "Skipping sleep"], correct: "Regular physical activity" },
+
+  { q: "Social support is important in stress management because it:", options: ["Increases isolation", "Provides emotional and practical assistance", "Eliminates all stress", "Prevents communication"], correct: "Provides emotional and practical assistance" },
+
+  { q: "Which cognitive symptom may occur with stress?", options: ["Improved concentration only", "Difficulty concentrating", "Permanent memory improvement", "No mental effects"], correct: "Difficulty concentrating" },
+
+  { q: "Time management skills can help reduce:", options: ["Motivation", "Stress from workload and deadlines", "Physical activity", "Healthy coping"], correct: "Stress from workload and deadlines" },
+
+  { q: "Stress in students may result from:", options: ["No examinations", "Academic pressure and workload", "Too much relaxation", "Lack of responsibilities"], correct: "Academic pressure and workload" },
+
+  { q: "Which hormone increases during the fight-or-flight response?", options: ["Melatonin", "Adrenaline (epinephrine)", "Insulin", "Progesterone"], correct: "Adrenaline (epinephrine)" },
+
+  { q: "Mindfulness meditation helps reduce stress by:", options: ["Increasing anxiety", "Promoting relaxation and present-moment awareness", "Preventing all emotions", "Reducing oxygen levels"], correct: "Promoting relaxation and present-moment awareness" },
+
+  { q: "Which is an example of a stressor?", options: ["Vacation only", "Major life change such as job loss", "Relaxation exercises", "Adequate hydration"], correct: "Major life change such as job loss" },
+
+  { q: "Eustress refers to:", options: ["Negative harmful stress only", "Positive motivating stress", "Absence of stress", "Severe burnout"], correct: "Positive motivating stress" },
+
+  { q: "Distress refers to:", options: ["Healthy adaptation", "Negative stress causing harm", "Motivation only", "Physical fitness"], correct: "Negative stress causing harm" },
+
+  { q: "Stress management programs often include:", options: ["Sleep deprivation", "Relaxation, coping skills, and counseling", "Isolation techniques", "Ignoring emotions"], correct: "Relaxation, coping skills, and counseling" },
+
+  { q: "Which body system may be affected by chronic stress?", options: ["Only respiratory system", "Multiple body systems", "Only skin", "Only bones"], correct: "Multiple body systems" },
+
+  { q: "A nurse assessing stress should evaluate:", options: ["Only vital signs", "Physical, emotional, and behavioral responses", "Laboratory tests only", "Financial status only"], correct: "Physical, emotional, and behavioral responses" },
+
+  { q: "Which behavior may indicate unhealthy coping with stress?", options: ["Regular exercise", "Substance abuse", "Meditation", "Seeking support"], correct: "Substance abuse" },
+
+  { q: "Sleep is important in stress management because it:", options: ["Increases fatigue", "Helps the body recover physically and mentally", "Raises cortisol permanently", "Prevents relaxation"], correct: "Helps the body recover physically and mentally" },
+
+  { q: "Which intervention may help a stressed patient?", options: ["Ignoring concerns", "Active listening and emotional support", "Increasing workload", "Avoiding communication"], correct: "Active listening and emotional support" },
+
+  { q: "Stress may worsen chronic illnesses such as:", options: ["Hypertension and diabetes", "Broken bones only", "Healthy immunity", "Normal digestion"], correct: "Hypertension and diabetes" },
+
+  { q: "Which breathing technique is used for stress reduction?", options: ["Rapid shallow breathing", "Slow deep breathing", "Breath holding for long periods", "Irregular breathing"], correct: "Slow deep breathing" },
+
+  { q: "Which age group can experience stress?", options: ["Adults only", "Elderly only", "All age groups", "Children never"], correct: "All age groups" },
+
+  { q: "Stress can affect appetite by:", options: ["Never changing eating habits", "Increasing or decreasing appetite", "Preventing hunger permanently", "Improving digestion only"], correct: "Increasing or decreasing appetite" },
+
+  { q: "Which nursing goal is appropriate for stress management?", options: ["Patient reports increased anxiety", "Patient demonstrates effective coping strategies", "Patient avoids all communication", "Patient develops insomnia"], correct: "Patient demonstrates effective coping strategies" },
+
+  { q: "Progressive muscle relaxation works by:", options: ["Increasing muscle tension", "Alternating muscle tension and relaxation", "Preventing movement", "Increasing stress hormones"], correct: "Alternating muscle tension and relaxation" },
+
+  { q: "Which statement about stress is TRUE?", options: ["Stress always harms health", "Some stress can improve motivation and performance", "Stress has no physical effects", "Stress only affects emotions"], correct: "Some stress can improve motivation and performance" },
+
+  { q: "Coping mechanisms are:", options: ["Always unhealthy behaviors", "Methods used to manage stress", "Only medications", "Permanent personality traits"], correct: "Methods used to manage stress" },
+
+  { q: "Which environmental factor may contribute to stress?", options: ["Quiet surroundings", "Noise and overcrowding", "Adequate lighting", "Comfortable temperature"], correct: "Noise and overcrowding" },
+
+  { q: "Effective communication during stressful situations helps:", options: ["Increase misunderstandings", "Reduce anxiety and improve understanding", "Eliminate all emotions", "Prevent teamwork"], correct: "Reduce anxiety and improve understanding" },
+
+  { q: "The overall goal of stress management is to:", options: ["Avoid all life challenges", "Promote adaptation, health, and well-being", "Increase dependence on others", "Remove all emotions"], correct: "Promote adaptation, health, and well-being" }
+],
+  lecture8: [
+  { q: "Pain is best defined as:", options: ["Only a physical sensation", "An unpleasant sensory and emotional experience", "A psychological disorder only", "A sign of weakness"], correct: "An unpleasant sensory and emotional experience" },
+
+  { q: "According to the International Association for the Study of Pain (IASP), pain is:", options: ["Always visible", "Whatever the experiencing person says it is", "Only related to injury", "Always chronic"], correct: "Whatever the experiencing person says it is" },
+
+  { q: "Acute pain is usually:", options: ["Long-lasting and persistent", "Short-term and related to tissue injury", "Always psychological", "Untreatable"], correct: "Short-term and related to tissue injury" },
+
+  { q: "Chronic pain is pain lasting longer than:", options: ["24 hours", "1 week", "3 months", "12 months"], correct: "3 months" },
+
+  { q: "Which type of pain results from stimulation of pain receptors in body tissues?", options: ["Neuropathic pain", "Nociceptive pain", "Psychogenic pain", "Referred pain"], correct: "Nociceptive pain" },
+
+  { q: "Neuropathic pain is caused by:", options: ["Skin injury only", "Damage or dysfunction of the nervous system", "Muscle exercise", "Improved circulation"], correct: "Damage or dysfunction of the nervous system" },
+
+  { q: "Referred pain means:", options: ["Pain at the site of injury only", "Pain felt in an area different from its source", "Pain without cause", "Psychological pain"], correct: "Pain felt in an area different from its source" },
+
+  { q: "Which scale is commonly used to assess pain intensity?", options: ["Glasgow Coma Scale", "Numeric Rating Scale", "Braden Scale", "Apgar Score"], correct: "Numeric Rating Scale" },
+
+  { q: "The Numeric Rating Scale for pain usually ranges from:", options: ["1–5", "0–10", "1–20", "5–15"], correct: "0–10" },
+
+  { q: "Pain assessment should include:", options: ["Only pain intensity", "Location, duration, quality, and factors affecting pain", "Laboratory results only", "Medication history only"], correct: "Location, duration, quality, and factors affecting pain" },
+
+  { q: "Which term describes pain described as burning or shooting?", options: ["Nociceptive pain", "Neuropathic pain", "Visceral pain", "Phantom pain"], correct: "Neuropathic pain" },
+
+  { q: "Visceral pain originates from:", options: ["Skin tissues", "Internal organs", "Bones only", "Peripheral nerves"], correct: "Internal organs" },
+
+  { q: "Somatic pain usually arises from:", options: ["Internal organs only", "Skin, muscles, joints, or bones", "Brain tissue", "Blood vessels only"], correct: "Skin, muscles, joints, or bones" },
+
+  { q: "Phantom pain is commonly experienced after:", options: ["Fever", "Amputation", "Exercise", "Infection"], correct: "Amputation" },
+
+  { q: "Which vital sign may increase due to pain?", options: ["Respiratory rate only decreases", "Heart rate and blood pressure", "Temperature always decreases", "Oxygen saturation only"], correct: "Heart rate and blood pressure" },
+
+  { q: "Pain tolerance refers to:", options: ["The point when pain is first felt", "The maximum pain a person can endure", "Pain caused by nerves", "Pain relief from medication"], correct: "The maximum pain a person can endure" },
+
+  { q: "Pain threshold is:", options: ["Maximum pain endured", "The point at which a stimulus is perceived as pain", "Complete absence of pain", "Pain caused by injury"], correct: "The point at which a stimulus is perceived as pain" },
+
+  { q: "Which factor can influence a patient's pain experience?", options: ["Culture and emotions", "Only age", "Only gender", "Only physical injury"], correct: "Culture and emotions" },
+
+  { q: "Non-pharmacological pain management includes:", options: ["Antibiotics", "Relaxation and distraction techniques", "Surgery only", "Chemotherapy"], correct: "Relaxation and distraction techniques" },
+
+  { q: "Which medication class is commonly used for mild pain?", options: ["Opioids only", "Non-opioid analgesics", "Antibiotics", "Anticoagulants"], correct: "Non-opioid analgesics" },
+
+  { q: "Morphine is classified as a:", options: ["NSAID", "Opioid analgesic", "Antidepressant", "Sedative"], correct: "Opioid analgesic" },
+
+  { q: "NSAIDs help relieve pain by:", options: ["Increasing inflammation", "Reducing inflammation and pain", "Blocking oxygen supply", "Causing sedation only"], correct: "Reducing inflammation and pain" },
+
+  { q: "Which side effect is common with opioid use?", options: ["Diarrhea only", "Constipation and respiratory depression", "Hypertension", "Hyperactivity"], correct: "Constipation and respiratory depression" },
+
+  { q: "Pain management aims to:", options: ["Eliminate all sensations", "Relieve pain and improve quality of life", "Sedate every patient", "Avoid patient communication"], correct: "Relieve pain and improve quality of life" },
+
+  { q: "The gate control theory of pain suggests that:", options: ["Pain cannot be controlled", "Certain stimuli can block pain signals", "Pain is only psychological", "All pain requires surgery"], correct: "Certain stimuli can block pain signals" },
+
+  { q: "Which intervention may help reduce pain naturally?", options: ["Sleep deprivation", "Heat or cold therapy", "Smoking", "Skipping meals"], correct: "Heat or cold therapy" },
+
+  { q: "Pain is considered the:", options: ["Third vital sign", "Fifth vital sign", "First symptom only", "Last assessment priority"], correct: "Fifth vital sign" },
+
+  { q: "Which statement about pain is TRUE?", options: ["Pain is always visible", "Only severe injuries cause pain", "Pain is subjective", "Pain has no emotional component"], correct: "Pain is subjective" },
+
+  { q: "A patient grimacing and guarding an area may indicate:", options: ["Comfort", "Pain behavior", "Improved mobility", "No pain"], correct: "Pain behavior" },
+
+  { q: "Breakthrough pain refers to:", options: ["Pain cured permanently", "Sudden flare of pain despite treatment", "Pain only during sleep", "Psychological stress"], correct: "Sudden flare of pain despite treatment" },
+
+  { q: "Cancer pain may be caused by:", options: ["Tumor pressure on tissues or nerves", "Improved immunity", "Exercise only", "Normal aging"], correct: "Tumor pressure on tissues or nerves" },
+
+  { q: "Which route provides rapid pain relief?", options: ["Topical only", "Intravenous (IV)", "Oral after meals", "Rectal only"], correct: "Intravenous (IV)" },
+
+  { q: "Patient-controlled analgesia (PCA) allows:", options: ["Only nurses to give medication", "Patients to self-administer preset doses of pain medication", "Family members to inject drugs", "Pain medication without limits"], correct: "Patients to self-administer preset doses of pain medication" },
+
+  { q: "Children may express pain through:", options: ["Crying and behavioral changes", "Silence only", "No physical signs", "Improved concentration"], correct: "Crying and behavioral changes" },
+
+  { q: "Elderly patients may:", options: ["Always report pain clearly", "Underreport pain", "Never feel pain", "Only have acute pain"], correct: "Underreport pain" },
+
+  { q: "Which assessment tool may be used for nonverbal patients?", options: ["Numeric scale only", "Behavioral pain scale", "PICO model", "BMI chart"], correct: "Behavioral pain scale" },
+
+  { q: "Relaxation techniques reduce pain by:", options: ["Increasing muscle tension", "Reducing stress and muscle tension", "Causing inflammation", "Preventing circulation"], correct: "Reducing stress and muscle tension" },
+
+  { q: "Which factor may worsen pain perception?", options: ["Adequate sleep", "Anxiety and fear", "Relaxation", "Social support"], correct: "Anxiety and fear" },
+
+  { q: "Pain from tissue injury activates:", options: ["Nociceptors", "Platelets", "Alveoli", "Nephrons"], correct: "Nociceptors" },
+
+  { q: "Analgesics are medications used to:", options: ["Cause infection", "Relieve pain", "Increase stress", "Improve appetite only"], correct: "Relieve pain" },
+
+  { q: "The WHO pain ladder is used to:", options: ["Measure blood pressure", "Guide pain management treatment", "Diagnose fractures", "Assess nutrition"], correct: "Guide pain management treatment" },
+
+  { q: "Which pain description is commonly associated with visceral pain?", options: ["Sharp and localized", "Deep, dull, and poorly localized", "Burning only", "Tingling only"], correct: "Deep, dull, and poorly localized" },
+
+  { q: "Pain can interfere with:", options: ["Sleep and daily activities", "Only appetite", "Only vision", "Only mobility"], correct: "Sleep and daily activities" },
+
+  { q: "A nursing goal for pain management is:", options: ["Patient reports uncontrolled pain", "Patient demonstrates acceptable pain relief", "Patient avoids all activity permanently", "Patient refuses treatment"], correct: "Patient demonstrates acceptable pain relief" },
+
+  { q: "Music therapy may help pain by:", options: ["Increasing stress", "Providing distraction and relaxation", "Raising blood pressure", "Replacing all medications"], correct: "Providing distraction and relaxation" },
+
+  { q: "Which complication may occur with untreated chronic pain?", options: ["Improved mood", "Depression and reduced quality of life", "Better sleep", "Increased energy"], correct: "Depression and reduced quality of life" },
+
+  { q: "The nurse should reassess pain:", options: ["Only once daily", "After interventions to evaluate effectiveness", "Only before surgery", "Never after medication"], correct: "After interventions to evaluate effectiveness" },
+
+  { q: "Which statement about opioid addiction is TRUE?", options: ["All opioid use causes addiction", "Careful monitoring is important during opioid therapy", "Opioids should never be used", "Addiction never occurs"], correct: "Careful monitoring is important during opioid therapy" },
+
+  { q: "Cold therapy may help pain by:", options: ["Increasing swelling", "Reducing inflammation and numbing tissues", "Increasing bleeding", "Causing infection"], correct: "Reducing inflammation and numbing tissues" },
+
+  { q: "The overall goal of pain management is to:", options: ["Ignore patient complaints", "Promote comfort and functional ability", "Cause sedation in all patients", "Avoid communication"], correct: "Promote comfort and functional ability" }
+],
+  lecture9: [
+  { q: "Inflammation is best defined as:", options: ["A permanent disease", "The body's protective response to injury or infection", "Only a bacterial infection", "Loss of immune function"], correct: "The body's protective response to injury or infection" },
+
+  { q: "Which of the following is a cardinal sign of inflammation?", options: ["Cyanosis", "Redness", "Bradycardia", "Hypothermia"], correct: "Redness" },
+
+  { q: "The five classic signs of inflammation include redness, heat, swelling, pain, and:", options: ["Paralysis", "Loss of function", "Bleeding", "Infection"], correct: "Loss of function" },
+
+  { q: "Redness during inflammation occurs بسبب:", options: ["Reduced blood flow", "Increased blood flow to the area", "Nerve damage", "Loss of oxygen"], correct: "Increased blood flow to the area" },
+
+  { q: "Swelling in inflammation is caused by:", options: ["Fluid leakage into tissues", "Bone loss", "Reduced circulation", "Dehydration"], correct: "Fluid leakage into tissues" },
+
+  { q: "Pain during inflammation is mainly related to:", options: ["Improved oxygenation", "Release of chemical mediators and pressure on nerves", "Increased appetite", "Muscle growth"], correct: "Release of chemical mediators and pressure on nerves" },
+
+  { q: "Acute inflammation is usually:", options: ["Long-term and persistent", "Short duration and rapid onset", "Always harmful", "Without immune response"], correct: "Short duration and rapid onset" },
+
+  { q: "Chronic inflammation is characterized by:", options: ["Rapid healing", "Long-lasting inflammatory response", "No tissue damage", "Absence of immune cells"], correct: "Long-lasting inflammatory response" },
+
+  { q: "Which white blood cells are commonly first to respond in acute inflammation?", options: ["Lymphocytes", "Neutrophils", "Platelets", "Eosinophils"], correct: "Neutrophils" },
+
+  { q: "Macrophages play a major role in:", options: ["Destroying oxygen", "Phagocytosis and tissue cleanup", "Reducing immunity", "Blood clot prevention"], correct: "Phagocytosis and tissue cleanup" },
+
+  { q: "Phagocytosis refers to:", options: ["Production of antibodies only", "Engulfing and destroying pathogens", "Blood clotting", "Fluid loss"], correct: "Engulfing and destroying pathogens" },
+
+  { q: "Which chemical mediator is released during inflammation?", options: ["Insulin", "Histamine", "Melatonin", "Thyroxine"], correct: "Histamine" },
+
+  { q: "Histamine causes:", options: ["Vasoconstriction only", "Vasodilation and increased permeability", "Reduced blood flow", "Decreased swelling"], correct: "Vasodilation and increased permeability" },
+
+  { q: "Fever during inflammation is caused by:", options: ["Reduced metabolism", "Pyrogens affecting the hypothalamus", "Dehydration only", "Muscle relaxation"], correct: "Pyrogens affecting the hypothalamus" },
+
+  { q: "Which condition is an example of acute inflammation?", options: ["Rheumatoid arthritis", "Appendicitis", "Tuberculosis", "Chronic hepatitis"], correct: "Appendicitis" },
+
+  { q: "Which condition is an example of chronic inflammation?", options: ["Sprained ankle", "Rheumatoid arthritis", "Burn injury", "Acute infection"], correct: "Rheumatoid arthritis" },
+
+  { q: "The purpose of inflammation is to:", options: ["Destroy healthy tissue", "Protect and heal the body", "Stop immune activity", "Prevent circulation"], correct: "Protect and heal the body" },
+
+  { q: "Which blood test commonly indicates inflammation?", options: ["Hemoglobin only", "C-reactive protein (CRP)", "Blood glucose only", "Calcium level"], correct: "C-reactive protein (CRP)" },
+
+  { q: "ESR stands for:", options: ["Electrolyte sedimentation rate", "Erythrocyte sedimentation rate", "Emergency systemic response", "External serum reaction"], correct: "Erythrocyte sedimentation rate" },
+
+  { q: "Inflammation can be triggered by:", options: ["Infection or injury", "Adequate nutrition", "Normal sleep", "Exercise only"], correct: "Infection or injury" },
+
+  { q: "Which medication class is commonly used to reduce inflammation?", options: ["Anticoagulants", "NSAIDs", "Antacids", "Antihistamines only"], correct: "NSAIDs" },
+
+  { q: "Corticosteroids reduce inflammation by:", options: ["Increasing immune activity", "Suppressing inflammatory responses", "Causing infection", "Improving blood clotting"], correct: "Suppressing inflammatory responses" },
+
+  { q: "Pus is mainly composed of:", options: ["Healthy muscle tissue", "Dead white blood cells and debris", "Red blood cells only", "Bone tissue"], correct: "Dead white blood cells and debris" },
+
+  { q: "Which sign may indicate localized inflammation?", options: ["Generalized weakness only", "Redness and warmth at the site", "Low blood pressure only", "Cold pale skin"], correct: "Redness and warmth at the site" },
+
+  { q: "Systemic inflammation may produce:", options: ["Fever and fatigue", "Improved appetite only", "Localized swelling only", "No symptoms"], correct: "Fever and fatigue" },
+
+  { q: "Edema refers to:", options: ["Loss of tissue", "Swelling from fluid accumulation", "Decreased circulation", "Bleeding"], correct: "Swelling from fluid accumulation" },
+
+  { q: "Which immune cells produce antibodies?", options: ["Neutrophils", "B lymphocytes", "Platelets", "Macrophages"], correct: "B lymphocytes" },
+
+  { q: "Inflammation that damages healthy tissues may contribute to:", options: ["Healing only", "Autoimmune diseases", "Improved immunity", "Better circulation"], correct: "Autoimmune diseases" },
+
+  { q: "The inflammatory response helps by:", options: ["Preventing healing", "Removing harmful stimuli and starting repair", "Stopping blood flow permanently", "Destroying all cells"], correct: "Removing harmful stimuli and starting repair" },
+
+  { q: "Which symptom commonly accompanies chronic inflammation?", options: ["Persistent fatigue", "Instant healing", "Improved sleep only", "No pain"], correct: "Persistent fatigue" },
+
+  { q: "A localized collection of pus is called:", options: ["Ulcer", "Abscess", "Tumor", "Scar"], correct: "Abscess" },
+
+  { q: "Which lifestyle factor may worsen chronic inflammation?", options: ["Regular exercise", "Smoking", "Healthy diet", "Adequate sleep"], correct: "Smoking" },
+
+  { q: "Anti-inflammatory diets often include:", options: ["Processed foods only", "Fruits, vegetables, and healthy fats", "Excess sugar", "High trans fats"], correct: "Fruits, vegetables, and healthy fats" },
+
+  { q: "Inflammation after injury helps by:", options: ["Blocking all healing", "Bringing immune cells to the damaged area", "Reducing blood supply completely", "Destroying healthy nerves"], correct: "Bringing immune cells to the damaged area" },
+
+  { q: "Which term means inflammation of the joints?", options: ["Dermatitis", "Arthritis", "Nephritis", "Gastritis"], correct: "Arthritis" },
+
+  { q: "Dermatitis refers to inflammation of the:", options: ["Heart", "Skin", "Liver", "Lungs"], correct: "Skin" },
+
+  { q: "Gastritis is inflammation of the:", options: ["Kidneys", "Stomach lining", "Brain", "Muscles"], correct: "Stomach lining" },
+
+  { q: "Nephritis refers to inflammation of the:", options: ["Lungs", "Kidneys", "Skin", "Bones"], correct: "Kidneys" },
+
+  { q: "Which sign suggests systemic infection with inflammation?", options: ["Fever and elevated white blood cells", "Low appetite only", "Localized redness only", "No temperature changes"], correct: "Fever and elevated white blood cells" },
+
+  { q: "Inflammation may delay healing when:", options: ["It becomes excessive or chronic", "It is acute and controlled", "Nutrition is adequate", "The immune system functions normally"], correct: "It becomes excessive or chronic" },
+
+  { q: "Which protein helps fight infection during inflammation?", options: ["Hemoglobin", "Antibodies", "Insulin", "Albumin"], correct: "Antibodies" },
+
+  { q: "The nurse assessing inflammation should observe for:", options: ["Redness, warmth, swelling, and pain", "Only blood pressure", "Only oxygen saturation", "Hair growth changes"], correct: "Redness, warmth, swelling, and pain" },
+
+  { q: "Which intervention may reduce inflammation after injury?", options: ["Applying heat immediately for severe swelling", "Rest and cold application", "Smoking cigarettes", "Ignoring symptoms"], correct: "Rest and cold application" },
+
+  { q: "Inflammation caused by allergens is related to:", options: ["Immune hypersensitivity reactions", "Bone fractures", "Low immunity only", "Improved circulation"], correct: "Immune hypersensitivity reactions" },
+
+  { q: "Sepsis is:", options: ["Localized inflammation only", "A life-threatening systemic response to infection", "A minor allergic reaction", "Normal immune activity"], correct: "A life-threatening systemic response to infection" },
+
+  { q: "Which organ system can be affected by chronic inflammation?", options: ["Only respiratory system", "Multiple body systems", "Only digestive system", "Only skin"], correct: "Multiple body systems" },
+
+  { q: "Inflammation is part of which line of defense?", options: ["Innate immune response", "Vision system", "Endocrine system", "Musculoskeletal system"], correct: "Innate immune response" },
+
+  { q: "Which statement about inflammation is TRUE?", options: ["It is always harmful", "It is a protective response that can become harmful if prolonged", "It only occurs with infection", "It has no role in healing"], correct: "It is a protective response that can become harmful if prolonged" },
+
+  { q: "Healing after inflammation may result in:", options: ["Tissue repair and scar formation", "Permanent absence of tissue", "No recovery", "Loss of all immune function"], correct: "Tissue repair and scar formation" },
+
+  { q: "Which nursing goal is appropriate for a patient with inflammation?", options: ["Increase swelling and pain", "Reduce inflammation and promote healing", "Avoid all movement permanently", "Prevent hydration"], correct: "Reduce inflammation and promote healing" },
+
+  { q: "The overall purpose of the inflammatory response is to:", options: ["Damage healthy tissue", "Protect the body and restore homeostasis", "Eliminate circulation", "Stop immune function"], correct: "Protect the body and restore homeostasis" }
+],
+  lecture10: [
+  { q: "Safety is classified in Maslow's Hierarchy of Needs as:", options: ["The highest-level need", "A basic foundational human need that always receives priority", "Less important than self-actualization", "Optional in patient care"], correct: "A basic foundational human need that always receives priority" },
+
+  { q: "Approximately how many patients are harmed in healthcare globally?", options: ["1 in 50", "1 in every 10 patients", "1 in 100", "1 in 5"], correct: "1 in every 10 patients" },
+
+  { q: "How many deaths occur annually worldwide due to unsafe healthcare?", options: ["300,000", "More than 3 million", "30,000", "10 million"], correct: "More than 3 million" },
+
+  { q: "In low-to-middle income countries, unsafe care causes death in:", options: ["1 in 100 people", "As many as 4 in 100 people", "1 in 10 people", "10 in 100 people"], correct: "As many as 4 in 100 people" },
+
+  { q: "Which is a common adverse event in patient safety?", options: ["Routine blood pressure monitoring", "Medication errors and patient falls", "Routine vital signs documentation", "Scheduled surgical procedures"], correct: "Medication errors and patient falls" },
+
+  { q: "Patient Safety Goal 1 focuses on:", options: ["Reducing infection rates", "Correctly identifying patients", "Improving communication", "Preventing falls"], correct: "Correctly identifying patients" },
+
+  { q: "How many patient identifiers should be used before administering medications?", options: ["One", "At least two", "Three", "Five"], correct: "At least two" },
+
+  { q: "Which two identifiers are recommended for correct patient identification?", options: ["Room number and bed number", "Full name and medical record number", "Age and diagnosis", "Physician name and date of admission"], correct: "Full name and medical record number" },
+
+  { q: "Correct patient identification prevents:", options: ["All infections", "Medical errors, wrong-patient treatments, and adverse events", "All medication side effects", "Patient falls only"], correct: "Medical errors, wrong-patient treatments, and adverse events" },
+
+  { q: "Patient Safety Goal 2 aims to:", options: ["Identify patients correctly", "Improve effective communication among healthcare providers", "Prevent falls", "Reduce surgical errors"], correct: "Improve effective communication among healthcare providers" },
+
+  { q: "SBAR stands for:", options: ["Safety, Bedside, Assessment, Reporting", "Situation, Background, Assessment, Recommendation", "Standard, Background, Action, Review", "Safety, Brief, Action, Response"], correct: "Situation, Background, Assessment, Recommendation" },
+
+  { q: "SBAR is a tool used to:", options: ["Document patient medications", "Reduce misunderstandings and improve teamwork during handoffs", "Measure patient vital signs", "Train nursing students only"], correct: "Reduce misunderstandings and improve teamwork during handoffs" },
+
+  { q: "Functional ability refers to:", options: ["A patient's financial status", "The ability to perform activities necessary for daily living", "Only physical strength", "Mental status only"], correct: "The ability to perform activities necessary for daily living" },
+
+  { q: "Activities of Daily Living (ADLs) include:", options: ["Shopping and cooking only", "Bathing, dressing, eating, and toileting", "Driving and working", "Paying bills"], correct: "Bathing, dressing, eating, and toileting" },
+
+  { q: "Instrumental Activities of Daily Living (IADLs) include:", options: ["Basic hygiene only", "Managing finances, shopping, and meal preparation", "Sleeping and resting", "Walking only"], correct: "Managing finances, shopping, and meal preparation" },
+
+  { q: "A patient at high risk for falls may require:", options: ["No intervention", "Fall prevention measures", "Complete isolation", "Sedation only"], correct: "Fall prevention measures" },
+
+  { q: "Which factor increases fall risk in hospitalized patients?", options: ["Adequate lighting", "Weakness and medications causing dizziness", "Good mobility", "Normal vision"], correct: "Weakness and medications causing dizziness" },
+
+  { q: "A common nursing intervention to prevent falls is:", options: ["Keeping floors wet", "Ensuring call bell is within reach", "Using restraints routinely", "Removing assistive devices"], correct: "Ensuring call bell is within reach" },
+
+  { q: "Hand hygiene is important because it:", options: ["Reduces communication errors", "Prevents healthcare-associated infections", "Improves nutrition", "Eliminates all medical errors"], correct: "Prevents healthcare-associated infections" },
+
+  { q: "Healthcare-associated infections (HAIs) are infections:", options: ["Present before hospital admission", "Acquired during healthcare delivery", "Only caused by viruses", "Always mild"], correct: "Acquired during healthcare delivery" },
+
+  { q: "The most effective way to prevent infection transmission is:", options: ["Wearing gloves only", "Proper handwashing", "Using antibiotics", "Limiting patient contact"], correct: "Proper handwashing" },
+
+  { q: "Standard precautions are used for:", options: ["Only infectious patients", "All patients regardless of diagnosis", "Only surgical patients", "Only ICU patients"], correct: "All patients regardless of diagnosis" },
+
+  { q: "Personal protective equipment (PPE) includes:", options: ["Only gloves", "Gloves, masks, gowns, and eye protection", "Medications only", "Hospital beds"], correct: "Gloves, masks, gowns, and eye protection" },
+
+  { q: "Medication errors may occur due to:", options: ["Clear communication", "Wrong dose or wrong patient identification", "Standardized procedures", "Adequate staffing"], correct: "Wrong dose or wrong patient identification" },
+
+  { q: "The 'Five Rights' of medication administration include:", options: ["Right patient, medication, dose, route, and time", "Right doctor only", "Right disease only", "Right insurance and room number"], correct: "Right patient, medication, dose, route, and time" },
+
+  { q: "Restraints should be used:", options: ["For staff convenience", "Only when necessary to ensure safety and according to policy", "For all confused patients", "Without physician orders"], correct: "Only when necessary to ensure safety and according to policy" },
+
+  { q: "Which patient is at higher risk for impaired functional ability?", options: ["Healthy young adults", "Older adults with chronic illness", "Athletes", "Patients with minor colds"], correct: "Older adults with chronic illness" },
+
+  { q: "Assistive devices such as walkers help:", options: ["Increase fall risk", "Promote mobility and independence", "Prevent communication", "Replace nursing care"], correct: "Promote mobility and independence" },
+
+  { q: "Pressure ulcers are caused primarily by:", options: ["Frequent movement", "Prolonged pressure on the skin", "High fluid intake", "Normal circulation"], correct: "Prolonged pressure on the skin" },
+
+  { q: "Turning immobile patients regularly helps prevent:", options: ["Hypertension", "Pressure ulcers", "Diabetes", "Infections only"], correct: "Pressure ulcers" },
+
+  { q: "Which healthcare worker collaborates with nurses to improve mobility?", options: ["Chef", "Physical therapist", "Accountant", "Receptionist"], correct: "Physical therapist" },
+
+  { q: "Patient-centered care means:", options: ["Ignoring patient preferences", "Respecting patient values and involving them in decisions", "Only physician decision-making", "Providing identical care to everyone"], correct: "Respecting patient values and involving them in decisions" },
+
+  { q: "A sentinel event is:", options: ["A routine procedure", "An unexpected event causing serious harm or death", "A minor medication delay", "A planned surgery"], correct: "An unexpected event causing serious harm or death" },
+
+  { q: "Root cause analysis is used to:", options: ["Punish healthcare workers", "Identify causes of adverse events and improve systems", "Increase paperwork only", "Assign blame"], correct: "Identify causes of adverse events and improve systems" },
+
+  { q: "Alarm fatigue occurs when:", options: ["Patients sleep too much", "Healthcare workers become desensitized to frequent alarms", "Equipment stops working", "Nurses avoid communication"], correct: "Healthcare workers become desensitized to frequent alarms" },
+
+  { q: "Proper patient education improves safety by:", options: ["Reducing patient involvement", "Helping patients understand treatments and precautions", "Increasing confusion", "Avoiding communication"], correct: "Helping patients understand treatments and precautions" },
+
+  { q: "Functional decline may result from:", options: ["Early mobility", "Prolonged bed rest", "Physical therapy", "Healthy nutrition"], correct: "Prolonged bed rest" },
+
+  { q: "Early ambulation after surgery helps:", options: ["Increase complications", "Improve circulation and prevent complications", "Cause pressure ulcers", "Decrease lung function"], correct: "Improve circulation and prevent complications" },
+
+  { q: "Which patient may need assistance with ADLs?", options: ["A fully independent adult", "A stroke patient with weakness", "A healthy athlete", "A patient with mild headache"], correct: "A stroke patient with weakness" },
+
+  { q: "Safety culture in healthcare encourages:", options: ["Blame and punishment", "Open communication and error reporting", "Ignoring near misses", "Avoiding teamwork"], correct: "Open communication and error reporting" },
+
+  { q: "One goal of infection control programs is to:", options: ["Increase hospital stays", "Reduce healthcare-associated infections", "Avoid hand hygiene", "Limit patient education"], correct: "Reduce healthcare-associated infections" },
+
+  { q: "A nurse should verify allergies before:", options: ["Giving medications", "Taking vital signs", "Changing bed linens", "Providing meals"], correct: "Giving medications" },
+
+  { q: "Which environmental factor may increase patient fall risk?", options: ["Adequate lighting", "Cluttered hallways", "Dry floors", "Accessible call bell"], correct: "Cluttered hallways" },
+
+  { q: "Mobility exercises help patients by:", options: ["Reducing circulation", "Maintaining muscle strength and joint function", "Causing pressure injuries", "Increasing weakness"], correct: "Maintaining muscle strength and joint function" },
+
+  { q: "Documentation in patient safety is important because it:", options: ["Creates confusion", "Ensures accurate communication and continuity of care", "Replaces assessments", "Eliminates teamwork"], correct: "Ensures accurate communication and continuity of care" },
+
+  { q: "Which patient is most at risk for pressure ulcers?", options: ["Ambulatory patient", "Immobile bedridden patient", "Athlete", "Patient with seasonal allergies"], correct: "Immobile bedridden patient" },
+
+  { q: "Patient safety improves when healthcare providers:", options: ["Work independently only", "Communicate and collaborate effectively", "Avoid reporting errors", "Ignore protocols"], correct: "Communicate and collaborate effectively" },
+
+  { q: "The nurse's role in promoting functional ability includes:", options: ["Encouraging dependence", "Supporting independence and mobility", "Restricting all activity", "Avoiding patient participation"], correct: "Supporting independence and mobility" },
+
+  { q: "Which intervention helps prevent aspiration in patients with swallowing difficulty?", options: ["Lying flat during meals", "Elevating the head of the bed while eating", "Giving large meals quickly", "Avoiding supervision"], correct: "Elevating the head of the bed while eating" },
+
+  { q: "The overall goal of patient safety is to:", options: ["Increase hospital costs", "Prevent harm and improve quality of care", "Reduce communication", "Avoid patient involvement"], correct: "Prevent harm and improve quality of care" }
+]
+};
+
+let answeredCount = 0;
+let correctCount = 0;
+
+function updateMeter() {
+  document.getElementById("answered").textContent = "Answered: " + answeredCount;
+  document.getElementById("correct").textContent = "Correct: " + correctCount;
+}
+
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.exam-section').forEach(sec => sec.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+  answeredCount = 0;
+  correctCount = 0;
+  updateMeter();
+  renderQuestions(tabId);
+}
+
+function renderQuestions(tabId) {
+  const section = document.getElementById(tabId);
+  section.innerHTML = "";
+  let questions = [...examData[tabId]];
+  shuffleArray(questions);
+
+  questions.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+
+    // Sequential counter before question
+    const counter = document.createElement("div");
+    counter.style.fontWeight = "bold";
+    counter.style.marginBottom = "5px";
+    counter.textContent = (index + 1) + ".";
+    card.appendChild(counter);
+
+    // Question text
+    const qText = document.createElement("div");
+    qText.className = "question-text";
+    qText.textContent = item.q;
+    card.appendChild(qText);
+
+    // Shuffle options
+    let options = [...item.options];
+    shuffleArray(options);
+
+    options.forEach(opt => {
+      const optDiv = document.createElement("div");
+      optDiv.className = "option";
+      optDiv.textContent = opt;
+
+      optDiv.onclick = () => {
+        const allOptions = card.querySelectorAll(".option");
+        allOptions.forEach(o => o.style.pointerEvents = "none");
+        answeredCount++;
+        if (opt === item.correct) {
+          optDiv.classList.add("correct");
+          correctCount++;
+        } else {
+          optDiv.classList.add("wrong");
+          allOptions.forEach(o => {
+            if (o.textContent === item.correct) {
+              o.classList.add("correct");
+            }
+          });
+        }
+        updateMeter();
+      };
+
+      card.appendChild(optDiv);
+    });
+
+    section.appendChild(card);
+  });
+}
+
+// Render Lecture 1 by default
+renderQuestions('lecture1');
+</script>
+</body>
+</html>
